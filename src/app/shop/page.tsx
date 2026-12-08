@@ -1,5 +1,6 @@
 import { CatalogShelf } from "@/components/shop/CatalogShelf";
 import { getProducts } from "@/lib/catalog";
+import { gatePublicPath } from "@/lib/gate-public-path";
 import { sectionPath, visibleSections } from "@/lib/ia";
 
 type PageProps = {
@@ -7,8 +8,9 @@ type PageProps = {
 };
 
 export default async function ShopPage({ searchParams }: PageProps) {
-  const products = await getProducts();
   const search = await searchParams;
+  gatePublicPath("/shop", search);
+  const products = await getProducts();
 
   return (
     <CatalogShelf

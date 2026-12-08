@@ -1,6 +1,7 @@
 import { HouseNav } from "@/components/house/HouseNav";
 import { MobileDock } from "@/components/house/MobileDock";
 import { storefrontMenu } from "@/lib/ia";
+import { STOREFRONT_LIMITED_TO_FRAGRANCE } from "@/lib/public-shelf";
 import { formatShopPhone, shopTelHref, site, whatsappHref } from "@/lib/site";
 import Link from "next/link";
 
@@ -13,16 +14,19 @@ export function HouseFooter() {
         <div className="md:col-span-1">
           <p className="font-serif text-2xl">{site.name}</p>
           <p className="mt-3 text-sm leading-relaxed text-white/70">
-            Accra perfume house. Fragrance, skincare, and wellness on the shelf.
-            Custom blends by WhatsApp — pay when you smell them.
+            {STOREFRONT_LIMITED_TO_FRAGRANCE
+              ? "Accra perfume house. Perfumes, perfume oils, and attars on the shelf."
+              : "Accra perfume house. Fragrance, skincare, and wellness on the shelf. Custom blends by WhatsApp — pay when you smell them."}
           </p>
         </div>
         <div>
           <p className="text-xs uppercase tracking-[0.2em] text-house-gold">Shop</p>
           <div className="mt-3 flex flex-col gap-2 text-sm text-white/80">
-            <Link href="/shop" className="hover:text-house-gold">
-              All products
-            </Link>
+            {STOREFRONT_LIMITED_TO_FRAGRANCE ? null : (
+              <Link href="/shop" className="hover:text-house-gold">
+                All products
+              </Link>
+            )}
             {menu.departments.map((department) => (
               <Link key={department.href} href={department.href} className="hover:text-house-gold">
                 {department.label}
@@ -33,9 +37,11 @@ export function HouseFooter() {
                 {link.label}
               </Link>
             ))}
-            <Link href="/customize" className="hover:text-house-gold">
-              Custom blend
-            </Link>
+            {STOREFRONT_LIMITED_TO_FRAGRANCE ? null : (
+              <Link href="/customize" className="hover:text-house-gold">
+                Custom blend
+              </Link>
+            )}
           </div>
         </div>
         <div>

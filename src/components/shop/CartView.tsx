@@ -4,6 +4,7 @@ import Link from "next/link";
 import { useEffect, useState } from "react";
 import { availabilityFor, availabilityLabel } from "@/lib/availability";
 import { formatGhs, variantSizeLabel } from "@/lib/money";
+import { isPublicCatalogProduct, STOREFRONT_LIMITED_TO_FRAGRANCE } from "@/lib/public-shelf";
 import { useCart } from "@/store/cart";
 import type { Product } from "@/types/shop";
 
@@ -38,7 +39,8 @@ export function CartView({ products }: { products: Product[] }) {
   if (resolved.length === 0) {
     return (
       <p className="text-muted">
-        Your cart is empty. <Link href="/shop">Visit the shop</Link>
+        Your cart is empty.{" "}
+        <Link href={STOREFRONT_LIMITED_TO_FRAGRANCE ? "/shop/fragrance" : "/shop"}>Visit the shop</Link>
       </p>
     );
   }
@@ -51,9 +53,13 @@ export function CartView({ products }: { products: Product[] }) {
           return (
             <li key={variant.id} className="flex flex-col gap-2 border-b border-soft-gold/50 py-4 sm:flex-row sm:items-center sm:justify-between">
               <div>
-                <Link href={`/product/${product.slug}`} className="font-serif text-xl">
-                  {product.displayName}
-                </Link>
+                {isPublicCatalogProduct(product) ? (
+                  <Link href={`/product/${product.slug}`} className="font-serif text-xl">
+                    {product.displayName}
+                  </Link>
+                ) : (
+                  <span className="font-serif text-xl">{product.displayName}</span>
+                )}
                 <p className="text-sm text-muted">
                   {variantSizeLabel(variant)} · {availabilityLabel(status)}
                 </p>

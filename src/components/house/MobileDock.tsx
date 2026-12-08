@@ -3,6 +3,7 @@
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useEffect, useState } from "react";
+import { STOREFRONT_LIMITED_TO_FRAGRANCE } from "@/lib/public-shelf";
 import { whatsappHref } from "@/lib/site";
 import { useCart } from "@/store/cart";
 
@@ -19,12 +20,17 @@ export function MobileDock() {
     return null;
   }
 
-  const items = [
-    { href: "/shop", label: "Shop" },
-    { href: "/customize", label: "Custom" },
-    { href: "/cart", label: "Cart", badge: count },
-    { href: "/order/find", label: "Orders" },
-  ];
+  const items = STOREFRONT_LIMITED_TO_FRAGRANCE
+    ? [
+        { href: "/cart", label: "Cart", badge: count },
+        { href: "/order/find", label: "Orders" },
+      ]
+    : [
+        { href: "/shop", label: "Shop" },
+        { href: "/customize", label: "Custom" },
+        { href: "/cart", label: "Cart", badge: count },
+        { href: "/order/find", label: "Orders" },
+      ];
 
   return (
     <>
@@ -40,7 +46,11 @@ export function MobileDock() {
         className="fixed inset-x-0 bottom-0 z-40 border-t border-black/10 bg-white/95 backdrop-blur md:hidden"
         aria-label="Mobile dock"
       >
-        <ul className="mx-auto grid max-w-lg grid-cols-4 px-2 py-2 text-center text-[11px]">
+        <ul
+          className={`mx-auto grid max-w-lg px-2 py-2 text-center text-[11px] ${
+            items.length === 2 ? "grid-cols-2" : "grid-cols-4"
+          }`}
+        >
           {items.map((item) => {
             const active = pathname === item.href || pathname.startsWith(`${item.href}/`);
             return (

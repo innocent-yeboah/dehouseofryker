@@ -1,6 +1,7 @@
 import Image from "next/image";
 import Link from "next/link";
 import { departmentPath, sectionPath, visibleDepartments, visibleSections } from "@/lib/ia";
+import { STOREFRONT_LIMITED_TO_FRAGRANCE } from "@/lib/public-shelf";
 import type { DepartmentId, Product, SectionId } from "@/types/shop";
 
 type Shot = { src: string; alt: string; frame: string };
@@ -67,14 +68,20 @@ export function CategoryPromos({ products }: { products: Product[] }) {
           <h2 id="shop-by-department" className="font-serif text-2xl text-ink sm:text-3xl">
             Shop by department
           </h2>
-          <p className="mt-1 text-sm text-muted">Fragrance, skincare, and wellness from the Accra shop.</p>
+          <p className="mt-1 text-sm text-muted">
+            {STOREFRONT_LIMITED_TO_FRAGRANCE
+              ? "Perfumes, perfume oils, and attars from the Accra shop."
+              : "Fragrance, skincare, and wellness from the Accra shop."}
+          </p>
         </div>
-        <Link
-          href="/shop"
-          className="shrink-0 text-sm font-medium text-deep-gold underline-offset-4 hover:underline focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-house-gold"
-        >
-          Shop all
-        </Link>
+        {STOREFRONT_LIMITED_TO_FRAGRANCE ? null : (
+          <Link
+            href="/shop"
+            className="shrink-0 text-sm font-medium text-deep-gold underline-offset-4 hover:underline focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-house-gold"
+          >
+            Shop all
+          </Link>
+        )}
       </div>
 
       <div className="grid gap-3 lg:grid-cols-3 lg:gap-5">

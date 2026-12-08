@@ -1,6 +1,8 @@
 import { CatalogShelf } from "@/components/shop/CatalogShelf";
 import { getProducts } from "@/lib/catalog";
+import { gatePublicPath } from "@/lib/gate-public-path";
 import { brandIndex, productsForBrand, sectionCatalog } from "@/lib/ia";
+import { publicRedirectTarget } from "@/lib/public-shelf";
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 
@@ -11,6 +13,9 @@ type PageProps = {
 
 export async function generateMetadata({ params }: PageProps): Promise<Metadata> {
   const { slug } = await params;
+  if (publicRedirectTarget(`/shop/brands/${slug}`)) {
+    return { title: "De House of Ryker" };
+  }
   const products = await getProducts();
   const brand = brandIndex(products).find((item) => item.slug === slug);
   return { title: brand ? brand.label : "Brand" };
@@ -19,6 +24,7 @@ export async function generateMetadata({ params }: PageProps): Promise<Metadata>
 export default async function BrandPage({ params, searchParams }: PageProps) {
   const { slug } = await params;
   const search = await searchParams;
+  gatePublicPath(`/shop/brands/${slug}`, search);
   const products = await getProducts();
   const brand = brandIndex(products).find((item) => item.slug === slug);
   if (!brand) {

@@ -1,3 +1,4 @@
+import { STOREFRONT_LIMITED_TO_FRAGRANCE } from "@/lib/public-shelf";
 import type { Metadata } from "next";
 import { Cormorant_Garamond, Inter } from "next/font/google";
 import "./globals.css";
@@ -20,8 +21,9 @@ export const metadata: Metadata = {
     default: "De House of Ryker",
     template: "%s · De House of Ryker",
   },
-  description:
-    "Accra perfume house. Fragrance, skincare, and wellness — ready stock for Ghana pickup and delivery.",
+  description: STOREFRONT_LIMITED_TO_FRAGRANCE
+    ? "Accra perfume house. Perfumes, perfume oils, and attars — ready stock for Ghana pickup and delivery."
+    : "Accra perfume house. Fragrance, skincare, and wellness — ready stock for Ghana pickup and delivery.",
 };
 
 export default function RootLayout({

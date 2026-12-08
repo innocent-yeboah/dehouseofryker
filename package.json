@@ -7,7 +7,7 @@
     "build": "next build",
     "start": "next start",
     "lint": "eslint",
-    "test": "tsx --test --test-concurrency=1 test/inventory.test.ts",
+    "test": "tsx --test --test-concurrency=1 test/public-shelf.test.ts test/inventory.test.ts",
     "db:setup": "tsx scripts/db-setup.ts"
   },
   "dependencies": {

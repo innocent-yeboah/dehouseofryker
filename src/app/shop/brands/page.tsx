@@ -1,17 +1,23 @@
 import { StorefrontChrome } from "@/components/house/StorefrontChrome";
 import { Breadcrumbs } from "@/components/shop/Breadcrumbs";
 import { getProducts } from "@/lib/catalog";
+import { gatePublicPath } from "@/lib/gate-public-path";
 import { brandIndex } from "@/lib/ia";
+import { publicRedirectTarget } from "@/lib/public-shelf";
 import type { Metadata } from "next";
 import Link from "next/link";
 
 export const dynamic = "force-dynamic";
 
-export const metadata: Metadata = {
-  title: "Shop by Brand",
-};
+export async function generateMetadata(): Promise<Metadata> {
+  if (publicRedirectTarget("/shop/brands")) {
+    return { title: "De House of Ryker" };
+  }
+  return { title: "Shop by Brand" };
+}
 
 export default async function BrandsPage() {
+  gatePublicPath("/shop/brands");
   const products = await getProducts();
   const brands = brandIndex(products);
 

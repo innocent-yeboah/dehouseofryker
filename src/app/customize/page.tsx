@@ -1,7 +1,9 @@
 import { StorefrontChrome } from "@/components/house/StorefrontChrome";
+import { gatePublicPath } from "@/lib/gate-public-path";
 import { copy, whatsappHref } from "@/lib/site";
 
 export default function CustomizePage() {
+  gatePublicPath("/customize");
   const href = whatsappHref(
     "Hello, I would like a custom blend. Oil or spray: ____. Size in ml: ____. The scent I have in mind (private, not for the public shop): ____. I will come smell it and pay at the Accra shop.",
   );
