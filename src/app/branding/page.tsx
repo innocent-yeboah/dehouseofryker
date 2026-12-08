@@ -1,8 +1,10 @@
 import { StorefrontChrome } from "@/components/house/StorefrontChrome";
+import { gatePublicPath } from "@/lib/gate-public-path";
 import { whatsappHref } from "@/lib/site";
 import Link from "next/link";
 
 export default function BrandingPage() {
+  gatePublicPath("/branding");
   return (
     <StorefrontChrome>
       <h1 className="font-serif text-3xl sm:text-4xl">Branding and packaging</h1>

@@ -1,5 +1,6 @@
 import { seedProducts } from "@/data/seed-catalog";
 import { availabilityFor } from "@/lib/availability";
+import { isPublicCatalogProduct, STOREFRONT_LIMITED_TO_FRAGRANCE } from "@/lib/public-shelf";
 import type { DepartmentId, Product, SectionId } from "@/types/shop";
 
 export const PAGE_SIZE = 24;
@@ -184,6 +185,9 @@ export function visibleDepartments(products: Product[]): DepartmentDef[] {
   return departmentOrder
     .map((id) => departmentCatalog[id])
     .filter((item) => {
+      if (STOREFRONT_LIMITED_TO_FRAGRANCE && item.id !== "fragrance") {
+        return false;
+      }
       const count = products.filter((product) => product.department === item.id).length;
       if (count === 0 && item.hideWhenEmpty) {
         return false;
@@ -194,6 +198,12 @@ export function visibleDepartments(products: Product[]): DepartmentDef[] {
 
 export function visibleSections(products: Product[], department?: DepartmentId): SectionDef[] {
   return Object.values(sectionCatalog).filter((section) => {
+    if (
+      STOREFRONT_LIMITED_TO_FRAGRANCE &&
+      !isPublicCatalogProduct({ department: section.department, section: section.id })
+    ) {
+      return false;
+    }
     if (department && section.department !== department) {
       return false;
     }
@@ -217,7 +227,7 @@ export function storefrontMenu(products: Product[] = activeCatalog()): {
       label: section.label,
     })),
   }));
-  return { departments, quick: [...quickLinks] };
+  return { departments, quick: STOREFRONT_LIMITED_TO_FRAGRANCE ? [] : [...quickLinks] };
 }
 
 export function listingPaths(products: Product[] = activeCatalog()): string[] {

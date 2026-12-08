@@ -1,3 +1,4 @@
+import { STOREFRONT_LIMITED_TO_FRAGRANCE } from "@/lib/public-shelf";
 import { whatsappHref } from "@/lib/site";
 
 const badge = "#c6a15b";
@@ -75,7 +76,9 @@ const features = [
   },
   {
     title: "WhatsApp support",
-    body: "Questions, custom blends or order tracking.",
+    body: STOREFRONT_LIMITED_TO_FRAGRANCE
+      ? "Questions or order tracking."
+      : "Questions, custom blends or order tracking.",
     href: whatsappHref("Hello, I have a question about De House of Ryker."),
     icon: IconWhatsApp,
   },

@@ -6,9 +6,10 @@ import { Breadcrumbs } from "@/components/shop/Breadcrumbs";
 import { ProductBuy } from "@/components/shop/ProductBuy";
 import { getProductBySlug, getRelated } from "@/lib/catalog";
 import { departmentCatalog, departmentPath, sectionCatalog, sectionPath } from "@/lib/ia";
+import { isPublicCatalogProduct, visibleCrumbs } from "@/lib/public-shelf";
 import { copy, whatsappHref } from "@/lib/site";
 import type { Metadata } from "next";
-import { notFound } from "next/navigation";
+import { notFound, redirect } from "next/navigation";
 
 type PageProps = {
   params: Promise<{ slug: string }>;
@@ -17,7 +18,10 @@ type PageProps = {
 export async function generateMetadata({ params }: PageProps): Promise<Metadata> {
   const { slug } = await params;
   const product = await getProductBySlug(slug);
-  return { title: product?.displayName ?? "Product" };
+  if (!product || !isPublicCatalogProduct(product)) {
+    return { title: "Product" };
+  }
+  return { title: product.displayName };
 }
 
 export default async function ProductPage({ params }: PageProps) {
@@ -25,6 +29,9 @@ export default async function ProductPage({ params }: PageProps) {
   const product = await getProductBySlug(slug);
   if (!product) {
     notFound();
+  }
+  if (!isPublicCatalogProduct(product)) {
+    redirect("/");
   }
 
   const related = await getRelated(product);
@@ -37,13 +44,13 @@ export default async function ProductPage({ params }: PageProps) {
   return (
     <StorefrontChrome>
       <Breadcrumbs
-        items={[
+        items={visibleCrumbs([
           { label: "Home", href: "/" },
           { label: "Shop", href: "/shop" },
           { label: department.label, href: departmentPath(department.id) },
           { label: section.label, href: sectionPath(section.id) },
           { label: product.displayName },
-        ]}
+        ])}
       />
       <div className="mt-6 grid gap-10 lg:grid-cols-2">
         <div className="relative aspect-square overflow-hidden rounded-xl border border-soft-gold bg-white">

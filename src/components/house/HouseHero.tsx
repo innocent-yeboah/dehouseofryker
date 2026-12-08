@@ -3,6 +3,7 @@
 import Image from "next/image";
 import Link from "next/link";
 import { useCallback, useEffect, useRef, useState } from "react";
+import { STOREFRONT_LIMITED_TO_FRAGRANCE } from "@/lib/public-shelf";
 
 const AUTOPLAY_MS = 6500;
 
@@ -27,7 +28,7 @@ type HeroSlide = {
   ctas: Array<{ href: string; label: string; tone: "primary" | "secondary" }>;
 };
 
-const slides: HeroSlide[] = [
+const allSlides: HeroSlide[] = [
   {
     id: "fragrance",
     eyebrow: "Fragrance",
@@ -121,7 +122,7 @@ const slides: HeroSlide[] = [
   },
 ];
 
-const chips = [
+const allChips = [
   { href: "/shop/fragrance/perfumes", label: "Perfumes" },
   { href: "/shop/fragrance/perfume-oils", label: "Oils & Attars" },
   { href: "/shop/skincare/face", label: "Face" },
@@ -159,6 +160,12 @@ function Stage({ shots, cluster, eager }: { shots: HeroShot[]; cluster: string; 
 }
 
 export function HouseHero() {
+  const slides = STOREFRONT_LIMITED_TO_FRAGRANCE
+    ? allSlides.filter((slide) => slide.id === "fragrance")
+    : allSlides;
+  const chips = STOREFRONT_LIMITED_TO_FRAGRANCE
+    ? allChips.filter((chip) => chip.href.startsWith("/shop/fragrance"))
+    : allChips;
   const [index, setIndex] = useState(0);
   const [paused, setPaused] = useState(false);
   const touchX = useRef<number | null>(null);
@@ -197,7 +204,7 @@ export function HouseHero() {
       setIndex((current) => (current + 1) % slides.length);
     }, AUTOPLAY_MS);
     return () => window.clearInterval(id);
-  }, [paused, index]);
+  }, [paused, index, slides.length]);
 
   function go(delta: number) {
     setIndex((current) => (current + delta + slides.length) % slides.length);
@@ -325,6 +332,7 @@ export function HouseHero() {
             );
           })}
 
+          {slides.length > 1 ? (
           <div className="absolute bottom-1 left-2 z-30 flex items-center sm:left-5 lg:left-8">
             <button
               type="button"
@@ -361,6 +369,7 @@ export function HouseHero() {
               <span aria-hidden="true">›</span>
             </button>
           </div>
+          ) : null}
         </div>
 
         <nav aria-label="Shop sections" className="mt-3">

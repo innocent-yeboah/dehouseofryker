@@ -6,6 +6,7 @@ import { StorefrontChrome } from "@/components/house/StorefrontChrome";
 import { TrustStrip } from "@/components/house/TrustStrip";
 import { getProducts } from "@/lib/catalog";
 import { brandIndex, homeRails } from "@/lib/ia";
+import { publicShelfProducts, STOREFRONT_LIMITED_TO_FRAGRANCE } from "@/lib/public-shelf";
 import { site, whatsappHref } from "@/lib/site";
 import Link from "next/link";
 
@@ -42,8 +43,12 @@ function ProductRail({
 
 export default async function HomePage() {
   const products = await getProducts();
-  const { bestSellers, newArrivals } = homeRails(products);
-  const brands = brandIndex(products);
+  const shelf = publicShelfProducts(products);
+  const { bestSellers, newArrivals } = homeRails(shelf);
+  const brands = STOREFRONT_LIMITED_TO_FRAGRANCE ? [] : brandIndex(products);
+  const railHref = STOREFRONT_LIMITED_TO_FRAGRANCE
+    ? { best: "/shop/fragrance", fresh: "/shop/fragrance" }
+    : { best: "/shop/best-sellers", fresh: "/shop/new-arrivals" };
 
   return (
     <StorefrontChrome
@@ -52,7 +57,7 @@ export default async function HomePage() {
         <>
           <HouseHero />
           <div className="bg-[#f3f1ec] pb-6 pt-4">
-            <CategoryPromos products={products} />
+            <CategoryPromos products={shelf} />
           </div>
         </>
       }
@@ -60,9 +65,10 @@ export default async function HomePage() {
       <div className="bg-[#f3f1ec]">
         <TrustStrip />
 
-        <ProductRail title="Best Sellers" href="/shop/best-sellers" products={bestSellers} />
-        <ProductRail title="New Arrivals" href="/shop/new-arrivals" products={newArrivals} />
+        <ProductRail title="Best Sellers" href={railHref.best} products={bestSellers} />
+        <ProductRail title="New Arrivals" href={railHref.fresh} products={newArrivals} />
 
+        {STOREFRONT_LIMITED_TO_FRAGRANCE ? null : (
         <section className="mx-auto max-w-7xl px-3 py-8 sm:px-4 sm:py-10">
           <div className="mb-5 flex items-end justify-between gap-4">
             <h2 className="font-serif text-2xl text-ink sm:text-3xl">Shop by Brand</h2>
@@ -83,7 +89,9 @@ export default async function HomePage() {
             ))}
           </ul>
         </section>
+        )}
 
+        {STOREFRONT_LIMITED_TO_FRAGRANCE ? null : (
         <section className="mx-auto max-w-7xl px-3 py-6 sm:px-4">
           <Link
             href="/customize"
@@ -101,6 +109,7 @@ export default async function HomePage() {
             </span>
           </Link>
         </section>
+        )}
 
         <section className="mx-auto max-w-7xl px-3 py-10 text-center sm:px-4">
           <p className="text-sm text-muted">

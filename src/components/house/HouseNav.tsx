@@ -5,6 +5,7 @@ import { usePathname, useRouter } from "next/navigation";
 import { FormEvent, useEffect, useState } from "react";
 import { GoldMark } from "@/components/house/GoldMark";
 import type { NavGroup } from "@/lib/ia";
+import { searchResultsPath, STOREFRONT_LIMITED_TO_FRAGRANCE } from "@/lib/public-shelf";
 import { formatShopPhone, shopTelHref, site } from "@/lib/site";
 import { useCart } from "@/store/cart";
 
@@ -41,6 +42,12 @@ export function HouseNav({
   const [query, setQuery] = useState("");
   const hotline = formatShopPhone(site.whatsapp);
   const tel = hotline ? shopTelHref(site.whatsapp) : "";
+  const desktopUtilityLeft = STOREFRONT_LIMITED_TO_FRAGRANCE
+    ? utilityLeft.filter((link) => link.href === "/about")
+    : utilityLeft;
+  const mobileLinks = STOREFRONT_LIMITED_TO_FRAGRANCE
+    ? [{ href: "/cart", label: `Cart (${count})` }, ...utilityRight]
+    : [...utilityExtras, { href: "/cart", label: `Cart (${count})` }, ...utilityRight];
 
   useEffect(() => {
     setCount(countStored);
@@ -57,8 +64,7 @@ export function HouseNav({
 
   function onSearch(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
-    const q = query.trim();
-    router.push(q ? `/shop?q=${encodeURIComponent(q)}` : "/shop");
+    router.push(searchResultsPath(query));
   }
 
   return (
@@ -66,7 +72,7 @@ export function HouseNav({
       <div className="hidden bg-ink text-[11px] text-white/85 md:block">
         <div className="mx-auto flex max-w-7xl items-center justify-between gap-4 px-4 py-2">
           <nav className="flex flex-wrap items-center gap-x-3 gap-y-1" aria-label="Utility">
-            {utilityLeft.map((link, index) => (
+            {desktopUtilityLeft.map((link, index) => (
               <span key={link.href} className="inline-flex items-center gap-3">
                 {index > 0 ? (
                   <span className="text-white/30" aria-hidden="true">
@@ -214,12 +220,14 @@ export function HouseNav({
           >
             Home
           </Link>
-          <Link
-            href="/shop"
-            className={`px-3 py-3 text-sm font-medium hover:bg-house-gold/30 ${pathname === "/shop" ? "bg-house-gold/25" : ""}`}
-          >
-            Shop
-          </Link>
+          {STOREFRONT_LIMITED_TO_FRAGRANCE ? null : (
+            <Link
+              href="/shop"
+              className={`px-3 py-3 text-sm font-medium hover:bg-house-gold/30 ${pathname === "/shop" ? "bg-house-gold/25" : ""}`}
+            >
+              Shop
+            </Link>
+          )}
           {departments.map((department) => (
             <div
               key={department.href}
@@ -270,9 +278,11 @@ export function HouseNav({
               {link.label}
             </Link>
           ))}
-          <Link href="/customize" className="px-3 py-3 text-sm font-medium hover:bg-house-gold/30">
-            Custom blend
-          </Link>
+          {STOREFRONT_LIMITED_TO_FRAGRANCE ? null : (
+            <Link href="/customize" className="px-3 py-3 text-sm font-medium hover:bg-house-gold/30">
+              Custom blend
+            </Link>
+          )}
         </div>
       </nav>
 
@@ -313,7 +323,7 @@ export function HouseNav({
                 {link.label}
               </Link>
             ))}
-            {[...utilityExtras, { href: "/cart", label: `Cart (${count})` }, ...utilityRight].map((link) => (
+            {mobileLinks.map((link) => (
               <Link
                 key={`${link.href}-${link.label}`}
                 href={link.href}

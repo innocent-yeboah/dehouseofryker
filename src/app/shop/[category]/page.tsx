@@ -1,5 +1,6 @@
 import { CatalogShelf } from "@/components/shop/CatalogShelf";
 import { getProducts } from "@/lib/catalog";
+import { gatePublicPath } from "@/lib/gate-public-path";
 import {
   compareProducts,
   departmentCatalog,
@@ -8,6 +9,7 @@ import {
   sectionLinks,
   visibleSections,
 } from "@/lib/ia";
+import { publicRedirectTarget, publicShelfProducts, visibleCrumbs } from "@/lib/public-shelf";
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 
@@ -31,6 +33,9 @@ const specials: Record<string, { title: string; intro: string; sort: "featured" 
 
 export async function generateMetadata({ params }: PageProps): Promise<Metadata> {
   const { category } = await params;
+  if (publicRedirectTarget(`/shop/${category}`)) {
+    return { title: "De House of Ryker" };
+  }
   const special = specials[category];
   if (special) {
     return { title: special.title };
@@ -45,6 +50,7 @@ export async function generateMetadata({ params }: PageProps): Promise<Metadata>
 export default async function CategoryPage({ params, searchParams }: PageProps) {
   const { category } = await params;
   const search = await searchParams;
+  gatePublicPath(`/shop/${category}`, search);
   const products = await getProducts();
   const special = specials[category];
 
@@ -54,11 +60,11 @@ export default async function CategoryPage({ params, searchParams }: PageProps) 
       <CatalogShelf
         title={special.title}
         intro={special.intro}
-        crumbs={[
+        crumbs={visibleCrumbs([
           { label: "Home", href: "/" },
           { label: "Shop", href: "/shop" },
           { label: special.title },
-        ]}
+        ])}
         products={ordered}
         sectionLinks={visibleSections(products).map((section) => ({
           href: `/shop/${departmentCatalog[section.department].slug}/${section.slug}`,
@@ -76,16 +82,16 @@ export default async function CategoryPage({ params, searchParams }: PageProps) 
     notFound();
   }
 
-  const scoped = products.filter((item) => item.department === department.id);
+  const scoped = publicShelfProducts(products.filter((item) => item.department === department.id));
   return (
     <CatalogShelf
       title={department.label}
       intro={department.intro}
-      crumbs={[
+      crumbs={visibleCrumbs([
         { label: "Home", href: "/" },
         { label: "Shop", href: "/shop" },
         { label: department.label },
-      ]}
+      ])}
       products={scoped}
       sectionLinks={sectionLinks(products, {
         department: department.id,
