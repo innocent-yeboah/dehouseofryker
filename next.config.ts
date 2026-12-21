@@ -45,12 +45,18 @@ const nextConfig: NextConfig = {
   },
   async redirects() {
     return [
-      { source: "/shop/oils", destination: "/shop/fragrance", permanent: false },
-      { source: "/shop/sprays", destination: "/shop/fragrance/perfumes", permanent: false },
-      { source: "/shop/formats", destination: "/shop/skincare", permanent: false },
-      { source: "/shop/cosmetics", destination: "/shop/skincare", permanent: false },
-      { source: "/shop/bottles", destination: "/shop/for-resellers/empty-bottles", permanent: false },
-      { source: "/shop/packaging", destination: "/shop/for-resellers/packaging", permanent: false },
+      { source: "/shop", destination: "/", permanent: false },
+      { source: "/shop/:path*", destination: "/", permanent: false },
+      { source: "/about", destination: "/", permanent: false },
+      { source: "/contact", destination: "/", permanent: false },
+      { source: "/cart", destination: "/", permanent: false },
+      { source: "/checkout", destination: "/", permanent: false },
+      { source: "/customize", destination: "/", permanent: false },
+      { source: "/wholesale", destination: "/", permanent: false },
+      { source: "/branding", destination: "/", permanent: false },
+      { source: "/policies", destination: "/", permanent: false },
+      { source: "/product/:path*", destination: "/", permanent: false },
+      { source: "/order/:path*", destination: "/", permanent: false },
     ];
   },
 };

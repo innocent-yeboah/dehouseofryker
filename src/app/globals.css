@@ -13,13 +13,14 @@
 
 html {
   color: var(--color-ink);
-  background: #f3f1ec;
+  background: var(--color-ivory);
   overflow-x: clip;
+  scroll-behavior: smooth;
 }
 
 body {
   font-family: var(--font-sans);
-  background: #f3f1ec;
+  background: var(--color-ivory);
   color: var(--color-ink);
 }
 

@@ -18,10 +18,10 @@ export function formatShopPhone(raw: string): string | null {
 }
 
 export const site = {
-  name: "De House of Ryker",
+  name: "Ryker Scent",
   tagline:
-    "Glass sprays, scrubs, and hair and body mists from our Accra shop. Shop what is ready, or WhatsApp a custom blend and pay when you smell it.",
-  heroPromise: "Smell it here. Wear it as yours.",
+    "Fragrance oils, perfume sprays, and roll-on packs from Accra. Order on WhatsApp.",
+  heroPromise: "Choose a size. Order on WhatsApp.",
   whatsapp: envOr(process.env.NEXT_PUBLIC_WHATSAPP, SHOP_MSISDN),
   momoMerchant: envOr(process.env.NEXT_PUBLIC_MOMO_MERCHANT, SHOP_MSISDN),
   address: process.env.NEXT_PUBLIC_SHOP_ADDRESS ?? "Accra, Ghana",
