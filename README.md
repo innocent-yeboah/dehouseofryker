@@ -1,19 +1,20 @@
-# De House of Ryker
+# Ryker Scent
 
-Premium Accra perfume house — Phase 1 shop. Gold and white. Ready products checkout. Custom, wholesale, and branding jobs go to WhatsApp.
+Simple mobile-first perfume storefront for Ryker Scent in Accra, Ghana. Product labels read **RYKER SCENTS — FRAGRANCES · BEAUTY · STYLE**.
+
+The public shop is a single page at `/`. Buyers pick a size (1L, 500ml, 250ml, 100ml, 50ml, 30ml, 20ml) and order on WhatsApp at [+233 53 330 4602](https://wa.me/233533304602).
+
+## Update prices and copy
+
+Edit `src/data/ryker-catalog.ts`. All GHS amounts in that file are placeholder / sample prices.
 
 ## Run locally
 
 ```bash
-cp .env.example .env.local
 npm install
 npm run dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000). Admin: [http://localhost:3000/admin](http://localhost:3000/admin) with `OWNER_EMAIL` and `OWNER_PASSWORD` from `.env.local`.
+Open [http://localhost:3000](http://localhost:3000).
 
-Without a Postgres URL, the app keeps the house catalog in code and stores orders in `.data/` (gitignored). To use Supabase, paste `supabase/setup.sql` into the SQL editor, then set `POSTGRES_URL_NON_POOLING` (or `POSTGRES_URL`) on the server. Do not prefix the database URL or the service-role key with `NEXT_PUBLIC_`. The first request fills any missing prices and stock. It does not overwrite a price you have already saved. `npm run db:setup` applies the same SQL when `psql` and `POSTGRES_URL` are available. `npm test` needs that URL too.
-
-## Later (not in this build)
-
-Custom production queue, verified reviews, MoMo Collections production API, extra staff logins.
+Old public shop, cart, checkout, and department URLs redirect to `/`. Owner admin routes remain at `/admin`.

@@ -1,0 +1,189 @@
+/**
+ * Ryker Scent catalog — edit prices, sizes, and copy here.
+ * All GHS amounts are PLACEHOLDER / SAMPLE prices until real prices are confirmed.
+ */
+
+export const PRICE_NOTICE =
+  "Placeholder / sample GHS prices — swap in confirmed prices before launch.";
+
+export const brand = {
+  name: "Ryker Scent",
+  labelName: "RYKER SCENTS",
+  tagline: "FRAGRANCES · BEAUTY · STYLE",
+  location: "Accra, Ghana",
+  whatsappDigits: "233533304602",
+  whatsappDisplay: "+233 53 330 4602",
+  hours: "Monday–Saturday, 10:00–19:00",
+} as const;
+
+export type SizeId = "1L" | "500ml" | "250ml" | "100ml" | "50ml" | "30ml" | "20ml";
+
+export type CatalogSize = {
+  id: SizeId;
+  label: string;
+  /** Placeholder / sample price in Ghana cedis. */
+  placeholderPriceGhs: number;
+};
+
+export const sizes: CatalogSize[] = [
+  { id: "1L", label: "1L", placeholderPriceGhs: 450 },
+  { id: "500ml", label: "500ml", placeholderPriceGhs: 250 },
+  { id: "250ml", label: "250ml", placeholderPriceGhs: 140 },
+  { id: "100ml", label: "100ml", placeholderPriceGhs: 80 },
+  { id: "50ml", label: "50ml", placeholderPriceGhs: 50 },
+  { id: "30ml", label: "30ml", placeholderPriceGhs: 35 },
+  { id: "20ml", label: "20ml", placeholderPriceGhs: 25 },
+];
+
+export type ProductCategory =
+  | "Bulk Aluminum Oils"
+  | "Signature Glass Fragrance Oils"
+  | "Perfume Sprays"
+  | "Roll-On Oil Packs";
+
+export type CatalogProduct = {
+  id: string;
+  name: string;
+  category: ProductCategory;
+  description: string;
+  image: string;
+  imageAlt: string;
+  defaultSize: SizeId;
+  availableSizes: SizeId[];
+};
+
+export const products: CatalogProduct[] = [
+  {
+    id: "bulk-aluminum-large",
+    name: "Bulk Aluminum Fragrance Oil",
+    category: "Bulk Aluminum Oils",
+    description:
+      "Large silver aluminum bottle of undiluted Ryker Scent fragrance oil for refill, wholesale, and high-volume use.",
+    image: "/images/ryker/bulk-aluminum-large.jpg",
+    imageAlt: "Large silver aluminum Ryker Scent bulk fragrance oil bottle with white cap",
+    defaultSize: "1L",
+    availableSizes: ["1L", "500ml"],
+  },
+  {
+    id: "bulk-aluminum-tall",
+    name: "Tall Aluminum Bulk Oil",
+    category: "Bulk Aluminum Oils",
+    description:
+      "Tall silver aluminum bulk bottle of Ryker Scent fragrance oil, packed for shops, resellers, and studio blending.",
+    image: "/images/ryker/bulk-aluminum-tall.jpg",
+    imageAlt: "Tall silver aluminum Ryker Scent bulk fragrance oil bottle with white cap",
+    defaultSize: "500ml",
+    availableSizes: ["1L", "500ml", "250ml"],
+  },
+  {
+    id: "signature-glass-oil",
+    name: "Signature Glass Fragrance Oil",
+    category: "Signature Glass Fragrance Oils",
+    description:
+      "Clear glass bottle with a gold cap, filled with golden Ryker Scent fragrance oil. The signature house presentation.",
+    image: "/images/ryker/glass-gold-cap-oil.jpg",
+    imageAlt: "Clear glass Ryker Scent bottle with gold cap filled with golden fragrance oil",
+    defaultSize: "100ml",
+    availableSizes: ["100ml", "50ml", "30ml"],
+  },
+  {
+    id: "perfume-spray-clear",
+    name: "Clear Perfume Spray",
+    category: "Perfume Sprays",
+    description:
+      "Clear glass perfume spray with a white cap and clear fragrance liquid, ready to wear.",
+    image: "/images/ryker/spray-clear.jpg",
+    imageAlt: "Clear glass Ryker Scent perfume spray bottle with white cap and clear liquid",
+    defaultSize: "50ml",
+    availableSizes: ["50ml", "30ml", "20ml"],
+  },
+  {
+    id: "perfume-spray-golden",
+    name: "Golden Perfume Spray",
+    category: "Perfume Sprays",
+    description:
+      "Clear glass perfume spray with a white cap and golden fragrance liquid, ready to wear.",
+    image: "/images/ryker/spray-golden.jpg",
+    imageAlt: "Clear glass Ryker Scent perfume spray bottle with white cap and golden liquid",
+    defaultSize: "50ml",
+    availableSizes: ["50ml", "30ml", "20ml"],
+  },
+  {
+    id: "roll-on-pack-12",
+    name: "12-Piece Roll-On Pack",
+    category: "Roll-On Oil Packs",
+    description:
+      "Clear zip-lock pack of 12 roll-on perfume oil bottles. Undiluted fragrance oils for men and women.",
+    image: "/images/ryker/roll-on-pack-12.jpg",
+    imageAlt: "Clear zip-lock pack of 12 Ryker Scent roll-on perfume oil bottles",
+    defaultSize: "20ml",
+    availableSizes: ["30ml", "20ml"],
+  },
+  {
+    id: "roll-on-bulk-bags",
+    name: "Bulk Mini Roll-On Bags",
+    category: "Roll-On Oil Packs",
+    description:
+      "Two bulk zip-lock bags of assorted mini roll-on perfume oil bottles for gifting, retail, and events.",
+    image: "/images/ryker/roll-on-bulk-bags.jpg",
+    imageAlt: "Two bulk zip-lock bags of assorted Ryker Scent mini roll-on perfume oil bottles",
+    defaultSize: "20ml",
+    availableSizes: ["30ml", "20ml"],
+  },
+];
+
+export const categories: ProductCategory[] = [
+  "Bulk Aluminum Oils",
+  "Signature Glass Fragrance Oils",
+  "Perfume Sprays",
+  "Roll-On Oil Packs",
+];
+
+export function getSize(id: SizeId): CatalogSize {
+  const size = sizes.find((item) => item.id === id);
+  if (!size) {
+    throw new Error(`Unknown size: ${id}`);
+  }
+  return size;
+}
+
+export function formatGhs(amount: number): string {
+  return `GHS ${amount.toFixed(amount % 1 === 0 ? 0 : 2)}`;
+}
+
+export function whatsappOrderUrl(message: string): string {
+  return `https://wa.me/${brand.whatsappDigits}?text=${encodeURIComponent(message)}`;
+}
+
+export function buildOrderMessage(input: {
+  item: string;
+  size: SizeId;
+  quantity: number;
+  location?: string;
+  note?: string;
+}): string {
+  const size = getSize(input.size);
+  const quantity = Math.max(1, Math.floor(input.quantity) || 1);
+  const lineTotal = size.placeholderPriceGhs * quantity;
+  const lines = [
+    `Hello ${brand.name},`,
+    "",
+    "I would like to order:",
+    `• Item: ${input.item}`,
+    `• Size: ${size.label}`,
+    `• Quantity: ${quantity}`,
+    `• Sample price: ${formatGhs(size.placeholderPriceGhs)} each (${formatGhs(lineTotal)} total) — placeholder`,
+  ];
+
+  const location = input.location?.trim();
+  const note = input.note?.trim();
+  if (location) {
+    lines.push(`• Delivery location: ${location}`);
+  }
+  if (note) {
+    lines.push(`• Note: ${note}`);
+  }
+
+  lines.push("", "Please confirm availability and the final price. Thank you.");
+  return lines.join("\n");
+}
