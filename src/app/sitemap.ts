@@ -1,7 +1,8 @@
 import type { MetadataRoute } from "next";
+import { resolveSiteUrl } from "@/lib/site";
 
 export default function sitemap(): MetadataRoute.Sitemap {
-  const configured = process.env.NEXT_PUBLIC_SITE_URL?.replace(/\/$/, "") ?? "";
+  const configured = resolveSiteUrl().replace(/\/$/, "");
   const base =
     !configured ||
     configured.startsWith("http://localhost") ||
@@ -9,5 +10,5 @@ export default function sitemap(): MetadataRoute.Sitemap {
       ? "https://dehouseofryker.vercel.app"
       : configured;
 
-  return [{ url: base || "https://dehouseofryker.vercel.app" }];
+  return [{ url: base }];
 }

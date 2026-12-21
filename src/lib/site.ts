@@ -5,6 +5,29 @@ function envOr(value: string | undefined, fallback: string): string {
   return value?.trim() || fallback;
 }
 
+function firstValidUrl(candidates: Array<string | undefined>): string {
+  for (const candidate of candidates) {
+    const value = candidate?.trim();
+    if (!value) continue;
+    try {
+      return new URL(value).origin;
+    } catch {
+      // Try the next candidate when an env value is blank or malformed.
+    }
+  }
+  return "http://localhost:3000";
+}
+
+/** Safe absolute origin for metadata. Empty Vercel env values must not crash the build. */
+export function resolveSiteUrl(): string {
+  const vercelHost = process.env.VERCEL_PROJECT_PRODUCTION_URL || process.env.VERCEL_URL;
+  return firstValidUrl([
+    process.env.NEXT_PUBLIC_SITE_URL,
+    vercelHost ? `https://${vercelHost}` : undefined,
+    "http://localhost:3000",
+  ]);
+}
+
 export function formatShopPhone(raw: string): string | null {
   const trimmed = raw.trim();
   const digits = trimmed.replace(/\D/g, "");
@@ -27,7 +50,7 @@ export const site = {
   address: process.env.NEXT_PUBLIC_SHOP_ADDRESS ?? "Accra, Ghana",
   hours: process.env.NEXT_PUBLIC_SHOP_HOURS ?? "Monday–Saturday, 10:00–19:00",
   mapsUrl: process.env.NEXT_PUBLIC_MAPS_URL ?? "https://maps.google.com/?q=Accra",
-  siteUrl: process.env.NEXT_PUBLIC_SITE_URL ?? "http://localhost:3000",
+  siteUrl: resolveSiteUrl(),
 } as const;
 
 export function shopTelHref(raw: string = site.whatsapp): string {
