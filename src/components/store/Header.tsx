@@ -14,6 +14,8 @@ const links = [
   { href: "/contact", label: "Contact" },
 ];
 
+const MOBILE_NAV_ID = "store-mobile-nav";
+
 export function Header() {
   const pathname = usePathname();
   const lines = useRykerCart((state) => state.lines);
@@ -49,9 +51,10 @@ export function Header() {
           href="/"
           className={`font-display text-xl sm:text-2xl ${solid ? "text-brand-navy" : "text-white"}`}
         >
-          {brand.shortName} <span className="text-brand-gold">{brand.accentName}</span>
+          {brand.shortName}{" "}
+          <span className={solid ? "text-brand-gold-ink" : "text-brand-gold"}>{brand.accentName}</span>
         </Link>
-        <nav className="hidden items-center gap-8 md:flex">
+        <nav className="hidden items-center gap-8 md:flex" aria-label="Primary">
           {links.map((link) => (
             <Link
               key={link.href}
@@ -82,30 +85,34 @@ export function Header() {
           <button
             type="button"
             className={`rounded-sm p-2 md:hidden ${solid ? "text-brand-navy" : "text-white"}`}
-            aria-label="Toggle menu"
+            aria-label={open ? "Close menu" : "Open menu"}
             aria-expanded={open}
+            aria-controls={MOBILE_NAV_ID}
             onClick={() => setOpen((value) => !value)}
           >
             {open ? <CloseIcon className="h-5 w-5" /> : <MenuIcon className="h-5 w-5" />}
           </button>
         </div>
       </div>
-      {open ? (
-        <nav className="border-t border-brand-navy/10 bg-brand-white px-4 py-4 md:hidden">
-          <div className="container-lp flex flex-col gap-3 px-0">
-            {links.map((link) => (
-              <Link
-                key={link.href}
-                href={link.href}
-                className="py-1 text-sm font-medium tracking-wide text-brand-navy hover:text-brand-gold"
-                onClick={() => setOpen(false)}
-              >
-                {link.label}
-              </Link>
-            ))}
-          </div>
-        </nav>
-      ) : null}
+      <nav
+        id={MOBILE_NAV_ID}
+        aria-label="Mobile"
+        hidden={!open}
+        className="border-t border-brand-navy/10 bg-brand-white px-4 py-4 md:hidden"
+      >
+        <div className="container-lp flex flex-col gap-3 px-0">
+          {links.map((link) => (
+            <Link
+              key={link.href}
+              href={link.href}
+              className="py-1 text-sm font-medium tracking-wide text-brand-navy hover:text-brand-gold-ink"
+              onClick={() => setOpen(false)}
+            >
+              {link.label}
+            </Link>
+          ))}
+        </div>
+      </nav>
     </header>
   );
 }

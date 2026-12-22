@@ -1,15 +1,9 @@
 import type { MetadataRoute } from "next";
 import { products } from "@/data/ryker-catalog";
-import { resolveSiteUrl } from "@/lib/site";
+import { publicSiteOrigin } from "@/lib/site";
 
 export default function sitemap(): MetadataRoute.Sitemap {
-  const configured = resolveSiteUrl().replace(/\/$/, "");
-  const base =
-    !configured ||
-    configured.startsWith("http://localhost") ||
-    configured.startsWith("http://127.0.0.1")
-      ? "https://dehouseofryker.vercel.app"
-      : configured;
+  const base = publicSiteOrigin();
 
   const paths = [
     "",
@@ -17,7 +11,6 @@ export default function sitemap(): MetadataRoute.Sitemap {
     "/authenticity",
     "/about",
     "/contact",
-    "/cart",
     "/returns",
     "/privacy",
     "/terms",

@@ -5,8 +5,13 @@ import { WhatsAppFloat } from "@/components/store/WhatsAppFloat";
 export default function StoreLayout({ children }: { children: React.ReactNode }) {
   return (
     <>
+      <a href="#main-content" className="skip-link">
+        Skip to content
+      </a>
       <Header />
-      <main className="min-h-[70vh]">{children}</main>
+      <main id="main-content" tabIndex={-1} className="min-h-[70vh] outline-none">
+        {children}
+      </main>
       <Footer />
       <WhatsAppFloat />
     </>

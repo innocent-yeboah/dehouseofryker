@@ -53,16 +53,17 @@ export function ShopBrowser() {
           ))}
         </select>
       </div>
-      <p className="mt-5 text-xs font-semibold uppercase tracking-[0.18em] text-brand-gold">
+      <p className="mt-5 text-xs font-semibold uppercase tracking-[0.18em] text-brand-gold-ink" id="shop-size-label">
         Choose a size
       </p>
-      <div className="mt-3 flex flex-wrap gap-2">
+      <div className="mt-3 flex flex-wrap gap-2" role="group" aria-labelledby="shop-size-label">
         {sizes.map((item) => {
           const active = size === item.id;
           return (
             <button
               key={item.id}
               type="button"
+              aria-pressed={active}
               onClick={() => setSize(active ? "all" : item.id)}
               className={`rounded-sm border px-3 py-2 text-sm transition ${
                 active
@@ -75,7 +76,7 @@ export function ShopBrowser() {
           );
         })}
       </div>
-      <p className="mt-4 text-xs text-brand-navy/55">
+      <p className="mt-4 text-xs text-brand-navy/70">
         {PRICE_NOTICE} Select a size to preview sample prices, then open a product to order.
       </p>
       <div className="mt-10 grid grid-cols-2 gap-4 sm:gap-8 lg:grid-cols-3">

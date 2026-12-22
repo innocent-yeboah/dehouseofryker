@@ -3,6 +3,7 @@
 @theme {
   --color-brand-navy: #1a1a2e;
   --color-brand-gold: #c9a962;
+  --color-brand-gold-ink: #7a6230;
   --color-brand-rose: #e8c4c4;
   --color-brand-ink: #1a1a1a;
   --color-brand-white: #faf8f5;
@@ -169,7 +170,7 @@ body {
 }
 
 .input-field::placeholder {
-  color: rgba(26, 26, 26, 0.4);
+  color: rgba(26, 26, 46, 0.7);
 }
 
 .input-field:focus {
@@ -194,7 +195,37 @@ body {
   font-weight: 600;
   text-transform: uppercase;
   letter-spacing: 0.18em;
-  color: #c9a962;
+  color: #7a6230;
+}
+
+.skip-link {
+  position: absolute;
+  left: 1rem;
+  top: -3rem;
+  z-index: 80;
+  border-radius: 0.125rem;
+  background: #1a1a2e;
+  color: #fff;
+  padding: 0.6rem 1rem;
+  font-size: 0.875rem;
+  font-weight: 600;
+}
+
+.skip-link:focus,
+.skip-link:focus-visible {
+  top: 1rem;
+  outline: 2px solid #c9a962;
+  outline-offset: 2px;
+}
+
+a:focus-visible,
+button:focus-visible,
+input:focus-visible,
+select:focus-visible,
+textarea:focus-visible,
+summary:focus-visible {
+  outline: 2px solid #c9a962;
+  outline-offset: 2px;
 }
 
 .bg-gold-fade {
@@ -233,7 +264,7 @@ body {
 
 @keyframes hero-ken {
   0% {
-    transform: scale(1.08);
+    transform: scale(1.03);
   }
   to {
     transform: scale(1);
@@ -241,6 +272,7 @@ body {
 }
 
 .animate-hero-ken {
+  transform-origin: 72% 0%;
   animation: hero-ken 8s ease-out both;
 }
 

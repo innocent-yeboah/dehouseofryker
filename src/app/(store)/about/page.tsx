@@ -4,12 +4,15 @@ import type { Metadata } from "next";
 export const metadata: Metadata = {
   title: "About",
   description: "About Ryker Scent, a fragrance house in Accra, Ghana.",
+  alternates: {
+    canonical: "/about",
+  },
 };
 
 export default function AboutPage() {
   return (
     <div className="container-lp max-w-3xl py-12 sm:py-16">
-      <p className="text-xs font-semibold uppercase tracking-[0.22em] text-brand-gold">Our story</p>
+      <p className="text-xs font-semibold uppercase tracking-[0.22em] text-brand-gold-ink">Our story</p>
       <h1 className="section-heading mt-2">About {brand.name}</h1>
       <div className="mt-8 space-y-4 text-sm leading-relaxed text-brand-navy/80">
         <p>

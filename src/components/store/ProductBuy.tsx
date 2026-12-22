@@ -62,12 +62,14 @@ export function ProductBuy({
     <div className="space-y-6">
       <div>
         <p className="font-display text-3xl text-brand-navy sm:text-4xl">{formatGhs(selected.placeholderPriceGhs)}</p>
-        <p className="mt-1 text-xs text-brand-navy/55">{PRICE_NOTICE}</p>
+        <p className="mt-1 text-xs text-brand-navy/70">{PRICE_NOTICE}</p>
       </div>
 
       <div>
-        <p className="label-field">Size</p>
-        <div className="flex flex-wrap gap-2">
+        <p className="label-field" id="product-size-label">
+          Size
+        </p>
+        <div className="flex flex-wrap gap-2" role="group" aria-labelledby="product-size-label">
           {product.availableSizes.map((id) => {
             const option = sizes.find((item) => item.id === id);
             if (!option) return null;
@@ -76,6 +78,7 @@ export function ProductBuy({
               <button
                 key={option.id}
                 type="button"
+                aria-pressed={active}
                 onClick={() => {
                   setSize(option.id);
                   setAdded(false);
@@ -132,9 +135,9 @@ export function ProductBuy({
       </p>
 
       <div className="fixed bottom-0 left-0 right-0 z-50 border-t border-brand-navy/10 bg-brand-white/95 p-3 shadow-[0_-4px_24px_rgba(26,26,46,0.12)] backdrop-blur-sm lg:hidden">
-        <div className="flex items-center gap-3 pr-16">
+        <div className="flex items-center gap-3">
           <div className="min-w-0 flex-1">
-            <p className="truncate text-xs font-medium text-brand-navy/60">{product.name}</p>
+            <p className="truncate text-xs font-medium text-brand-navy/70">{product.name}</p>
             <p className="font-display text-lg text-brand-navy">{formatGhs(lineTotal)}</p>
           </div>
           <a
