@@ -1,0 +1,42 @@
+import { formatGhs, getSize, type CatalogProduct } from "@/data/ryker-catalog";
+import Image from "next/image";
+import Link from "next/link";
+
+export function ProductCard({
+  product,
+  heading = "h3",
+  size,
+}: {
+  product: CatalogProduct;
+  heading?: "h2" | "h3";
+  size?: CatalogProduct["defaultSize"];
+}) {
+  const Heading = heading;
+  const selectedSize = size && product.availableSizes.includes(size) ? size : product.defaultSize;
+  const price = getSize(selectedSize).placeholderPriceGhs;
+  const href = size ? `/product/${product.slug}?size=${selectedSize}` : `/product/${product.slug}`;
+
+  return (
+    <Link className="group block" href={href}>
+      <div className="relative aspect-[3/4] overflow-hidden bg-brand-mist">
+        <Image
+          src={product.image}
+          alt={product.imageAlt}
+          fill
+          sizes="(max-width: 1024px) 50vw, 25vw"
+          className="object-contain p-3 transition duration-700 group-hover:scale-105 sm:p-5"
+        />
+      </div>
+      <p className="mt-2 text-[10px] font-semibold uppercase tracking-[0.14em] text-brand-gold sm:mt-4 sm:text-[11px] sm:tracking-[0.18em]">
+        {product.category}
+      </p>
+      <Heading className="mt-0.5 font-display text-base text-brand-navy sm:mt-1 sm:text-xl">
+        {product.name}
+      </Heading>
+      <p className="mt-0.5 text-xs text-brand-navy/70 sm:mt-1 sm:text-sm">
+        {formatGhs(price)}
+        <span className="ml-2 text-brand-navy/45">sample · {selectedSize}</span>
+      </p>
+    </Link>
+  );
+}

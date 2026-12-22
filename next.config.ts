@@ -43,22 +43,6 @@ const nextConfig: NextConfig = {
       },
     ];
   },
-  async redirects() {
-    return [
-      { source: "/shop", destination: "/", permanent: false },
-      { source: "/shop/:path*", destination: "/", permanent: false },
-      { source: "/about", destination: "/", permanent: false },
-      { source: "/contact", destination: "/", permanent: false },
-      { source: "/cart", destination: "/", permanent: false },
-      { source: "/checkout", destination: "/", permanent: false },
-      { source: "/customize", destination: "/", permanent: false },
-      { source: "/wholesale", destination: "/", permanent: false },
-      { source: "/branding", destination: "/", permanent: false },
-      { source: "/policies", destination: "/", permanent: false },
-      { source: "/product/:path*", destination: "/", permanent: false },
-      { source: "/order/:path*", destination: "/", permanent: false },
-    ];
-  },
 };
 
 export default nextConfig;
