@@ -1,0 +1,156 @@
+"use client";
+
+import { BagIcon } from "@/components/store/icons";
+import {
+  brand,
+  buildOrderMessage,
+  formatGhs,
+  getSize,
+  PRICE_NOTICE,
+  sizes,
+  type CatalogProduct,
+  type SizeId,
+  whatsappOrderUrl,
+} from "@/data/ryker-catalog";
+import { useRykerCart } from "@/store/ryker-cart";
+import { useMemo, useState } from "react";
+
+export function ProductBuy({
+  product,
+  initialSize,
+}: {
+  product: CatalogProduct;
+  initialSize?: SizeId;
+}) {
+  const add = useRykerCart((state) => state.add);
+  const startSize =
+    initialSize && product.availableSizes.includes(initialSize) ? initialSize : product.defaultSize;
+  const [size, setSize] = useState<SizeId>(startSize);
+  const [quantity, setQuantity] = useState(1);
+  const [added, setAdded] = useState(false);
+  const selected = getSize(size);
+  const lineTotal = selected.placeholderPriceGhs * quantity;
+
+  const whatsappHref = useMemo(
+    () =>
+      whatsappOrderUrl(
+        buildOrderMessage({
+          item: product.name,
+          size,
+          quantity,
+        }),
+      ),
+    [product.name, size, quantity],
+  );
+
+  function addToCart() {
+    add(
+      {
+        productId: product.id,
+        slug: product.slug,
+        name: product.name,
+        category: product.category,
+        image: product.image,
+        size,
+      },
+      quantity,
+    );
+    setAdded(true);
+  }
+
+  return (
+    <div className="space-y-6">
+      <div>
+        <p className="font-display text-3xl text-brand-navy sm:text-4xl">{formatGhs(selected.placeholderPriceGhs)}</p>
+        <p className="mt-1 text-xs text-brand-navy/55">{PRICE_NOTICE}</p>
+      </div>
+
+      <div>
+        <p className="label-field">Size</p>
+        <div className="flex flex-wrap gap-2">
+          {product.availableSizes.map((id) => {
+            const option = sizes.find((item) => item.id === id);
+            if (!option) return null;
+            const active = option.id === size;
+            return (
+              <button
+                key={option.id}
+                type="button"
+                onClick={() => {
+                  setSize(option.id);
+                  setAdded(false);
+                }}
+                className={`rounded-sm border px-4 py-2 text-sm transition ${
+                  active
+                    ? "border-brand-gold bg-brand-gold/15 font-semibold text-brand-navy"
+                    : "border-brand-navy/20 text-brand-navy"
+                }`}
+              >
+                {option.label} — {formatGhs(option.placeholderPriceGhs)}
+              </button>
+            );
+          })}
+        </div>
+      </div>
+
+      <div>
+        <label className="label-field" htmlFor="product-qty">
+          Quantity
+        </label>
+        <input
+          id="product-qty"
+          type="number"
+          min={1}
+          value={quantity}
+          onChange={(event) => {
+            setQuantity(Math.max(1, Number(event.target.value) || 1));
+            setAdded(false);
+          }}
+          className="input-field max-w-[120px]"
+        />
+      </div>
+
+      <div className="hidden space-y-3 lg:block">
+        <button type="button" className="btn-primary w-full py-4 text-base shadow-md" onClick={addToCart}>
+          <BagIcon className="h-5 w-5" />
+          Add to cart — {formatGhs(lineTotal)}
+        </button>
+        <a
+          href={whatsappHref}
+          target="_blank"
+          rel="noopener noreferrer"
+          className="btn-secondary w-full py-3"
+        >
+          Order on WhatsApp
+        </a>
+        {added ? <p className="text-sm font-medium text-brand-navy/70">Added to cart.</p> : null}
+      </div>
+
+      <p className="text-sm leading-relaxed text-brand-navy/70">
+        WhatsApp opens a prefilled message to {brand.whatsappDisplay} with this product, size, and
+        quantity.
+      </p>
+
+      <div className="fixed bottom-0 left-0 right-0 z-50 border-t border-brand-navy/10 bg-brand-white/95 p-3 shadow-[0_-4px_24px_rgba(26,26,46,0.12)] backdrop-blur-sm lg:hidden">
+        <div className="flex items-center gap-3 pr-16">
+          <div className="min-w-0 flex-1">
+            <p className="truncate text-xs font-medium text-brand-navy/60">{product.name}</p>
+            <p className="font-display text-lg text-brand-navy">{formatGhs(lineTotal)}</p>
+          </div>
+          <a
+            href={whatsappHref}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="btn-secondary shrink-0 px-3 py-3 text-xs"
+          >
+            WhatsApp
+          </a>
+          <button type="button" className="btn-primary shrink-0 px-4 py-3.5 text-sm shadow-md" onClick={addToCart}>
+            <BagIcon className="h-4 w-4" />
+            Add
+          </button>
+        </div>
+      </div>
+    </div>
+  );
+}

@@ -1,13 +1,15 @@
 /**
  * Ryker Scent catalog — edit prices, sizes, and copy here.
- * All GHS amounts are PLACEHOLDER / SAMPLE prices until real prices are confirmed.
+ * All GH₵ amounts are PLACEHOLDER / SAMPLE prices until real prices are confirmed.
  */
 
 export const PRICE_NOTICE =
-  "Placeholder / sample GHS prices — swap in confirmed prices before launch.";
+  "Placeholder / sample GH₵ prices — swap in confirmed prices before launch.";
 
 export const brand = {
   name: "Ryker Scent",
+  shortName: "Ryker",
+  accentName: "Scent",
   labelName: "RYKER SCENTS",
   tagline: "FRAGRANCES · BEAUTY · STYLE",
   location: "Accra, Ghana",
@@ -35,6 +37,8 @@ export const sizes: CatalogSize[] = [
   { id: "20ml", label: "20ml", placeholderPriceGhs: 25 },
 ];
 
+export const ALL_SIZE_IDS: SizeId[] = sizes.map((size) => size.id);
+
 export type ProductCategory =
   | "Bulk Aluminum Oils"
   | "Signature Glass Fragrance Oils"
@@ -43,6 +47,7 @@ export type ProductCategory =
 
 export type CatalogProduct = {
   id: string;
+  slug: string;
   name: string;
   category: ProductCategory;
   description: string;
@@ -50,11 +55,13 @@ export type CatalogProduct = {
   imageAlt: string;
   defaultSize: SizeId;
   availableSizes: SizeId[];
+  featured?: boolean;
 };
 
 export const products: CatalogProduct[] = [
   {
     id: "bulk-aluminum-large",
+    slug: "bulk-aluminum-large",
     name: "Bulk Aluminum Fragrance Oil",
     category: "Bulk Aluminum Oils",
     description:
@@ -62,10 +69,12 @@ export const products: CatalogProduct[] = [
     image: "/images/ryker/bulk-aluminum-large.jpg",
     imageAlt: "Large silver aluminum Ryker Scent bulk fragrance oil bottle with white cap",
     defaultSize: "1L",
-    availableSizes: ["1L", "500ml"],
+    availableSizes: ALL_SIZE_IDS,
+    featured: true,
   },
   {
     id: "bulk-aluminum-tall",
+    slug: "bulk-aluminum-tall",
     name: "Tall Aluminum Bulk Oil",
     category: "Bulk Aluminum Oils",
     description:
@@ -73,10 +82,11 @@ export const products: CatalogProduct[] = [
     image: "/images/ryker/bulk-aluminum-tall.jpg",
     imageAlt: "Tall silver aluminum Ryker Scent bulk fragrance oil bottle with white cap",
     defaultSize: "500ml",
-    availableSizes: ["1L", "500ml", "250ml"],
+    availableSizes: ALL_SIZE_IDS,
   },
   {
     id: "signature-glass-oil",
+    slug: "signature-glass-oil",
     name: "Signature Glass Fragrance Oil",
     category: "Signature Glass Fragrance Oils",
     description:
@@ -84,10 +94,12 @@ export const products: CatalogProduct[] = [
     image: "/images/ryker/glass-gold-cap-oil.jpg",
     imageAlt: "Clear glass Ryker Scent bottle with gold cap filled with golden fragrance oil",
     defaultSize: "100ml",
-    availableSizes: ["100ml", "50ml", "30ml"],
+    availableSizes: ALL_SIZE_IDS,
+    featured: true,
   },
   {
     id: "perfume-spray-clear",
+    slug: "perfume-spray-clear",
     name: "Clear Perfume Spray",
     category: "Perfume Sprays",
     description:
@@ -95,10 +107,11 @@ export const products: CatalogProduct[] = [
     image: "/images/ryker/spray-clear.jpg",
     imageAlt: "Clear glass Ryker Scent perfume spray bottle with white cap and clear liquid",
     defaultSize: "50ml",
-    availableSizes: ["50ml", "30ml", "20ml"],
+    availableSizes: ALL_SIZE_IDS,
   },
   {
     id: "perfume-spray-golden",
+    slug: "perfume-spray-golden",
     name: "Golden Perfume Spray",
     category: "Perfume Sprays",
     description:
@@ -106,10 +119,12 @@ export const products: CatalogProduct[] = [
     image: "/images/ryker/spray-golden.jpg",
     imageAlt: "Clear glass Ryker Scent perfume spray bottle with white cap and golden liquid",
     defaultSize: "50ml",
-    availableSizes: ["50ml", "30ml", "20ml"],
+    availableSizes: ALL_SIZE_IDS,
+    featured: true,
   },
   {
     id: "roll-on-pack-12",
+    slug: "roll-on-pack-12",
     name: "12-Piece Roll-On Pack",
     category: "Roll-On Oil Packs",
     description:
@@ -117,10 +132,12 @@ export const products: CatalogProduct[] = [
     image: "/images/ryker/roll-on-pack-12.jpg",
     imageAlt: "Clear zip-lock pack of 12 Ryker Scent roll-on perfume oil bottles",
     defaultSize: "20ml",
-    availableSizes: ["30ml", "20ml"],
+    availableSizes: ALL_SIZE_IDS,
+    featured: true,
   },
   {
     id: "roll-on-bulk-bags",
+    slug: "roll-on-bulk-bags",
     name: "Bulk Mini Roll-On Bags",
     category: "Roll-On Oil Packs",
     description:
@@ -128,7 +145,7 @@ export const products: CatalogProduct[] = [
     image: "/images/ryker/roll-on-bulk-bags.jpg",
     imageAlt: "Two bulk zip-lock bags of assorted Ryker Scent mini roll-on perfume oil bottles",
     defaultSize: "20ml",
-    availableSizes: ["30ml", "20ml"],
+    availableSizes: ALL_SIZE_IDS,
   },
 ];
 
@@ -139,6 +156,8 @@ export const categories: ProductCategory[] = [
   "Roll-On Oil Packs",
 ];
 
+export const featuredProducts = products.filter((product) => product.featured);
+
 export function getSize(id: SizeId): CatalogSize {
   const size = sizes.find((item) => item.id === id);
   if (!size) {
@@ -147,8 +166,17 @@ export function getSize(id: SizeId): CatalogSize {
   return size;
 }
 
+export function getProductBySlug(slug: string): CatalogProduct | undefined {
+  return products.find((product) => product.slug === slug);
+}
+
 export function formatGhs(amount: number): string {
-  return `GHS ${amount.toFixed(amount % 1 === 0 ? 0 : 2)}`;
+  return new Intl.NumberFormat("en-GH", {
+    style: "currency",
+    currency: "GHS",
+    minimumFractionDigits: 0,
+    maximumFractionDigits: 2,
+  }).format(amount);
 }
 
 export function whatsappOrderUrl(message: string): string {
@@ -174,6 +202,45 @@ export function buildOrderMessage(input: {
     `• Quantity: ${quantity}`,
     `• Sample price: ${formatGhs(size.placeholderPriceGhs)} each (${formatGhs(lineTotal)} total) — placeholder`,
   ];
+
+  const location = input.location?.trim();
+  const note = input.note?.trim();
+  if (location) {
+    lines.push(`• Delivery location: ${location}`);
+  }
+  if (note) {
+    lines.push(`• Note: ${note}`);
+  }
+
+  lines.push("", "Please confirm availability and the final price. Thank you.");
+  return lines.join("\n");
+}
+
+export type CartOrderLine = {
+  name: string;
+  size: SizeId;
+  quantity: number;
+};
+
+export function buildCartOrderMessage(input: {
+  lines: CartOrderLine[];
+  location?: string;
+  note?: string;
+}): string {
+  const lines = [`Hello ${brand.name},`, "", "I would like to order:"];
+  let total = 0;
+
+  for (const line of input.lines) {
+    const size = getSize(line.size);
+    const quantity = Math.max(1, Math.floor(line.quantity) || 1);
+    const lineTotal = size.placeholderPriceGhs * quantity;
+    total += lineTotal;
+    lines.push(
+      `• ${line.name} — ${size.label} × ${quantity} (${formatGhs(lineTotal)} sample)`,
+    );
+  }
+
+  lines.push(`• Sample total: ${formatGhs(total)} — placeholder`);
 
   const location = input.location?.trim();
   const note = input.note?.trim();
