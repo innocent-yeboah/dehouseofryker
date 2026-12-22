@@ -17,7 +17,8 @@ export function WhatsAppFloat() {
       href={href}
       target="_blank"
       rel="noopener noreferrer"
-      className="fixed bottom-5 right-5 z-40 flex items-center gap-2 rounded-sm bg-[#25D366] px-4 py-3 text-sm font-semibold text-white shadow-lg transition hover:brightness-110"
+      aria-label={`Chat with ${brand.name} on WhatsApp`}
+      className="fixed bottom-5 right-5 z-40 flex items-center gap-2 rounded-sm bg-[#0E7A3D] px-4 py-3 text-sm font-semibold text-white shadow-lg transition hover:brightness-110"
     >
       <MessageIcon className="h-4 w-4" />
       <span className="hidden sm:inline">WhatsApp</span>

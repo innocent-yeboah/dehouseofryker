@@ -158,8 +158,17 @@ export const categories: ProductCategory[] = [
 
 export const featuredProducts = products.filter((product) => product.featured);
 
-export function getSize(id: SizeId): CatalogSize {
-  const size = sizes.find((item) => item.id === id);
+export function isSizeId(value: unknown): value is SizeId {
+  return typeof value === "string" && sizes.some((item) => item.id === value);
+}
+
+export function findSize(id: string | null | undefined): CatalogSize | undefined {
+  if (!id) return undefined;
+  return sizes.find((item) => item.id === id);
+}
+
+export function getSize(id: SizeId | string): CatalogSize {
+  const size = findSize(id);
   if (!size) {
     throw new Error(`Unknown size: ${id}`);
   }
@@ -218,7 +227,7 @@ export function buildOrderMessage(input: {
 
 export type CartOrderLine = {
   name: string;
-  size: SizeId;
+  size: SizeId | string;
   quantity: number;
 };
 
@@ -231,7 +240,8 @@ export function buildCartOrderMessage(input: {
   let total = 0;
 
   for (const line of input.lines) {
-    const size = getSize(line.size);
+    const size = findSize(line.size);
+    if (!size) continue;
     const quantity = Math.max(1, Math.floor(line.quantity) || 1);
     const lineTotal = size.placeholderPriceGhs * quantity;
     total += lineTotal;

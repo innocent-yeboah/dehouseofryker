@@ -27,7 +27,7 @@ export function ProductCard({
           className="object-contain p-3 transition duration-700 group-hover:scale-105 sm:p-5"
         />
       </div>
-      <p className="mt-2 text-[10px] font-semibold uppercase tracking-[0.14em] text-brand-gold sm:mt-4 sm:text-[11px] sm:tracking-[0.18em]">
+      <p className="mt-2 text-[10px] font-semibold uppercase tracking-[0.14em] text-brand-gold-ink sm:mt-4 sm:text-[11px] sm:tracking-[0.18em]">
         {product.category}
       </p>
       <Heading className="mt-0.5 font-display text-base text-brand-navy sm:mt-1 sm:text-xl">
@@ -35,7 +35,7 @@ export function ProductCard({
       </Heading>
       <p className="mt-0.5 text-xs text-brand-navy/70 sm:mt-1 sm:text-sm">
         {formatGhs(price)}
-        <span className="ml-2 text-brand-navy/45">sample · {selectedSize}</span>
+        <span className="ml-2 text-brand-navy/70">sample · {selectedSize}</span>
       </p>
     </Link>
   );

@@ -23,9 +23,31 @@ export async function generateMetadata({ params }: PageProps): Promise<Metadata>
   if (!product) {
     return { title: "Product" };
   }
+  const path = `/product/${product.slug}`;
   return {
     title: product.name,
     description: product.description,
+    alternates: {
+      canonical: path,
+    },
+    openGraph: {
+      title: product.name,
+      description: product.description,
+      url: path,
+      type: "website",
+      images: [
+        {
+          url: product.image,
+          alt: product.imageAlt,
+        },
+      ],
+    },
+    twitter: {
+      card: "summary_large_image",
+      title: product.name,
+      description: product.description,
+      images: [product.image],
+    },
   };
 }
 
@@ -53,11 +75,11 @@ export default async function ProductPage({ params, searchParams }: PageProps) {
         <div className="space-y-6">
           <p className="badge-authentic">Genuine Ryker Scent</p>
           <div>
-            <p className="text-[11px] font-semibold uppercase tracking-[0.18em] text-brand-gold">
+            <p className="text-[11px] font-semibold uppercase tracking-[0.18em] text-brand-gold-ink">
               {product.category}
             </p>
             <h1 className="mt-2 font-display text-3xl text-brand-navy sm:text-4xl">{product.name}</h1>
-            <p className="mt-2 text-sm text-brand-navy/60">Fragrance oil · Accra, Ghana</p>
+            <p className="mt-2 text-sm text-brand-navy/70">Fragrance oil · Accra, Ghana</p>
           </div>
           <ProductBuy product={product} initialSize={parseSize(size)} />
           <div className="mt-10 border-t border-brand-navy/10 pt-8">
@@ -65,15 +87,15 @@ export default async function ProductPage({ params, searchParams }: PageProps) {
             <p className="mt-3 text-sm leading-relaxed text-brand-navy/75">{product.description}</p>
             <div className="mt-6 grid gap-4 sm:grid-cols-3">
               <div>
-                <p className="text-[11px] font-semibold uppercase tracking-[0.16em] text-brand-gold">House</p>
+                <p className="text-[11px] font-semibold uppercase tracking-[0.16em] text-brand-gold-ink">House</p>
                 <p className="mt-1 text-sm text-brand-navy/80">RYKER SCENTS</p>
               </div>
               <div>
-                <p className="text-[11px] font-semibold uppercase tracking-[0.16em] text-brand-gold">Sizes</p>
+                <p className="text-[11px] font-semibold uppercase tracking-[0.16em] text-brand-gold-ink">Sizes</p>
                 <p className="mt-1 text-sm text-brand-navy/80">1L – 20ml</p>
               </div>
               <div>
-                <p className="text-[11px] font-semibold uppercase tracking-[0.16em] text-brand-gold">Order</p>
+                <p className="text-[11px] font-semibold uppercase tracking-[0.16em] text-brand-gold-ink">Order</p>
                 <p className="mt-1 text-sm text-brand-navy/80">WhatsApp from Accra</p>
               </div>
             </div>

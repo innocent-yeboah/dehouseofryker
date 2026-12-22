@@ -28,6 +28,19 @@ export function resolveSiteUrl(): string {
   ]);
 }
 
+/** Public origin for sitemap.xml and robots.txt. Local builds advertise the production host. */
+export function publicSiteOrigin(): string {
+  const configured = resolveSiteUrl().replace(/\/$/, "");
+  if (
+    !configured ||
+    configured.startsWith("http://localhost") ||
+    configured.startsWith("http://127.0.0.1")
+  ) {
+    return "https://dehouseofryker.vercel.app";
+  }
+  return configured;
+}
+
 export function formatShopPhone(raw: string): string | null {
   const trimmed = raw.trim();
   const digits = trimmed.replace(/\D/g, "");

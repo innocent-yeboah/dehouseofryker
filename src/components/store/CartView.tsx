@@ -3,22 +3,34 @@
 import {
   brand,
   buildCartOrderMessage,
+  findSize,
   formatGhs,
-  getSize,
   PRICE_NOTICE,
   whatsappOrderUrl,
 } from "@/data/ryker-catalog";
-import { cartSubtotal, useRykerCart } from "@/store/ryker-cart";
+import { cartSubtotal, sanitizeCartLines, useRykerCart } from "@/store/ryker-cart";
 import Image from "next/image";
 import Link from "next/link";
-import { useMemo, useState } from "react";
+import { useEffect, useMemo, useState } from "react";
 
 export function CartView() {
-  const lines = useRykerCart((state) => state.lines);
+  const storedLines = useRykerCart((state) => state.lines);
   const setQty = useRykerCart((state) => state.setQty);
   const remove = useRykerCart((state) => state.remove);
+  const [hydrated, setHydrated] = useState(false);
   const [location, setLocation] = useState("");
   const [note, setNote] = useState("");
+
+  useEffect(() => {
+    const finish = () => setHydrated(true);
+    const unsub = useRykerCart.persist.onFinishHydration(finish);
+    if (useRykerCart.persist.hasHydrated()) {
+      finish();
+    }
+    return unsub;
+  }, []);
+
+  const lines = useMemo(() => sanitizeCartLines(storedLines), [storedLines]);
   const subtotal = cartSubtotal(lines);
 
   const checkoutHref = useMemo(
@@ -36,6 +48,14 @@ export function CartView() {
       ),
     [lines, location, note],
   );
+
+  if (!hydrated) {
+    return (
+      <div className="container-lp py-20 text-center">
+        <p className="text-sm text-brand-navy/70">Loading cart…</p>
+      </div>
+    );
+  }
 
   if (lines.length === 0) {
     return (
@@ -55,35 +75,50 @@ export function CartView() {
       <div className="mt-10 grid gap-10 lg:grid-cols-[1fr_320px]">
         <ul className="space-y-6">
           {lines.map((line) => {
-            const unit = getSize(line.size).placeholderPriceGhs;
+            const size = findSize(line.size);
+            if (!size) return null;
+            const unit = size.placeholderPriceGhs;
             return (
               <li key={line.key} className="flex gap-4 border-b border-brand-navy/10 pb-6">
                 <div className="relative h-28 w-24 shrink-0 overflow-hidden bg-brand-mist">
                   <Image src={line.image} alt={line.name} fill className="object-contain p-1" sizes="96px" />
                 </div>
                 <div className="flex flex-1 flex-col">
-                  <p className="text-[11px] uppercase tracking-[0.16em] text-brand-gold">{line.category}</p>
+                  <p className="text-[11px] uppercase tracking-[0.16em] text-brand-gold-ink">{line.category}</p>
                   <Link
                     href={`/product/${line.slug}`}
-                    className="font-display text-lg text-brand-navy hover:text-brand-gold"
+                    className="font-display text-lg text-brand-navy hover:text-brand-gold-ink"
                   >
                     {line.name}
                   </Link>
-                  <p className="text-sm text-brand-navy/60">{line.size}</p>
+                  <p className="text-sm text-brand-navy/70">{size.label}</p>
                   <div className="mt-auto flex items-center justify-between gap-4 pt-3">
-                    <input
-                      type="number"
-                      min={1}
-                      value={line.quantity}
-                      onChange={(event) => setQty(line.key, Number(event.target.value) || 1)}
-                      className="input-field !w-20 py-2"
-                      aria-label={`Quantity for ${line.name}`}
-                    />
+                    <div className="inline-flex items-center border border-brand-navy/15 bg-white">
+                      <button
+                        type="button"
+                        className="inline-flex min-h-11 min-w-11 items-center justify-center text-lg text-brand-navy"
+                        aria-label={`Decrease quantity of ${line.name}`}
+                        onClick={() => setQty(line.key, Math.max(1, line.quantity - 1))}
+                      >
+                        −
+                      </button>
+                      <span className="min-w-8 text-center text-sm font-medium text-brand-navy" aria-live="polite">
+                        {line.quantity}
+                      </span>
+                      <button
+                        type="button"
+                        className="inline-flex min-h-11 min-w-11 items-center justify-center text-lg text-brand-navy"
+                        aria-label={`Increase quantity of ${line.name}`}
+                        onClick={() => setQty(line.key, line.quantity + 1)}
+                      >
+                        +
+                      </button>
+                    </div>
                     <p className="font-medium text-brand-navy">{formatGhs(unit * line.quantity)}</p>
                   </div>
                   <button
                     type="button"
-                    className="mt-2 self-start text-xs text-brand-navy/50 underline hover:text-brand-navy"
+                    className="mt-2 self-start text-xs text-brand-navy/70 underline hover:text-brand-navy"
                     onClick={() => remove(line.key)}
                   >
                     Remove
@@ -97,11 +132,11 @@ export function CartView() {
           <h2 className="font-display text-xl text-brand-navy">Summary</h2>
           <dl className="mt-4 space-y-2 text-sm">
             <div className="flex justify-between">
-              <dt className="text-brand-navy/60">Subtotal</dt>
+              <dt className="text-brand-navy/70">Subtotal</dt>
               <dd>{formatGhs(subtotal)}</dd>
             </div>
             <div className="flex justify-between">
-              <dt className="text-brand-navy/60">Delivery</dt>
+              <dt className="text-brand-navy/70">Delivery</dt>
               <dd>Confirmed on WhatsApp</dd>
             </div>
             <div className="flex justify-between border-t border-brand-navy/10 pt-3 font-semibold">
@@ -109,7 +144,7 @@ export function CartView() {
               <dd>{formatGhs(subtotal)}</dd>
             </div>
           </dl>
-          <p className="mt-3 text-xs text-brand-navy/50">{PRICE_NOTICE}</p>
+          <p className="mt-3 text-xs text-brand-navy/70">{PRICE_NOTICE}</p>
           <label className="mt-5 block">
             <span className="label-field">Delivery location (optional)</span>
             <input
@@ -137,7 +172,7 @@ export function CartView() {
           >
             Order on WhatsApp
           </a>
-          <p className="mt-3 text-xs leading-relaxed text-brand-navy/55">
+          <p className="mt-3 text-xs leading-relaxed text-brand-navy/70">
             Checkout opens WhatsApp to {brand.whatsappDisplay} with your cart, sizes, quantities, and
             any delivery note.
           </p>

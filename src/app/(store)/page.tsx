@@ -5,23 +5,28 @@ import Image from "next/image";
 import Link from "next/link";
 
 export const metadata: Metadata = {
-  title: "Ryker Scent | Fragrance Oils from Accra",
+  title: {
+    absolute: "Ryker Scent | Fragrance Oils from Accra",
+  },
   description:
     "Ryker Scent fragrance oils from Accra, Ghana. Signature glass oils, sprays, bulk bottles, and roll-on packs.",
+  alternates: {
+    canonical: "/",
+  },
 };
 
 export default function HomePage() {
   return (
     <>
       <section className="relative min-h-[100svh] overflow-hidden bg-brand-navy sm:min-h-[92vh]">
-        <div className="absolute inset-0 animate-hero-ken">
+        <div className="absolute inset-x-0 bottom-0 top-16 animate-hero-ken sm:inset-0">
           <Image
             src="/images/ryker/hero-gold-cap.jpg"
             alt="Ryker Scent signature glass fragrance oil bottle with gold cap"
             fill
             priority
             sizes="100vw"
-            className="object-cover object-[92%_0%] sm:object-[70%_32%]"
+            className="origin-top object-cover object-[88%_0%] sm:object-[72%_0%]"
           />
         </div>
         <div className="absolute inset-0 bg-gradient-to-b from-brand-navy/45 via-transparent to-transparent" />
@@ -64,7 +69,7 @@ export default function HomePage() {
       <section className="container-lp py-20">
         <div className="flex items-end justify-between gap-4">
           <div>
-            <p className="text-xs font-semibold uppercase tracking-[0.22em] text-brand-gold">Featured</p>
+            <p className="text-xs font-semibold uppercase tracking-[0.22em] text-brand-gold-ink">Featured</p>
             <h2 className="section-heading mt-2">Signature scents</h2>
           </div>
           <Link className="btn-ghost hidden sm:inline-flex" href="/shop">
