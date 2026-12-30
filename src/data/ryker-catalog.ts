@@ -148,7 +148,6 @@ export const products: CatalogProduct[] = [
     slug: "mixed-fragrance-oil-pack",
     previousSlugs: ["roll-on-pack-12"],
     name: "Mixed Fragrance Oil",
-    subtitle: "50 pieces per pack",
     category: "Mixed Fragrance Oil",
     description:
       "Mixed Fragrance Oil pack with 50 pieces per pack. Undiluted fragrance oils for men and women.",
@@ -164,7 +163,7 @@ export const products: CatalogProduct[] = [
     slug: "mixed-fragrance-oil-mini",
     previousSlugs: ["roll-on-bulk-bags"],
     name: "Mixed Fragrance Oil",
-    subtitle: "50 pieces per pack · 6ml–3ml",
+    subtitle: "6ml–3ml",
     category: "Mixed Fragrance Oil",
     description:
       "Smallest Mixed Fragrance Oil pack with 50 pieces per pack, in 6ml to 3ml sizes, for gifting, retail, and events.",
@@ -237,7 +236,11 @@ export function getProductById(id: string): CatalogProduct | undefined {
 }
 
 export function productDisplayName(product: CatalogProduct): string {
-  return product.subtitle ? `${product.name} (${product.subtitle})` : product.name;
+  const details = [
+    product.subtitle,
+    product.packPieces ? `${product.packPieces} pieces per pack` : null,
+  ].filter(Boolean);
+  return details.length ? `${product.name} (${details.join(" · ")})` : product.name;
 }
 
 export function pricedSizeGhs(id: SizeId | string): number | null {
