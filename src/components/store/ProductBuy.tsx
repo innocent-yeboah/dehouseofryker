@@ -6,12 +6,12 @@ import {
   buildOrderMessage,
   formatGhs,
   getSize,
-  PRICE_NOTICE,
   sizes,
   type CatalogProduct,
   type SizeId,
   whatsappOrderUrl,
 } from "@/data/ryker-catalog";
+import { SmallSizeNote } from "@/components/store/SmallSizeNote";
 import { useRykerCart } from "@/store/ryker-cart";
 import { useMemo, useState } from "react";
 
@@ -29,7 +29,7 @@ export function ProductBuy({
   const [quantity, setQuantity] = useState(1);
   const [added, setAdded] = useState(false);
   const selected = getSize(size);
-  const lineTotal = selected.placeholderPriceGhs * quantity;
+  const lineTotal = selected.priceGhs * quantity;
 
   const whatsappHref = useMemo(
     () =>
@@ -61,8 +61,7 @@ export function ProductBuy({
   return (
     <div className="space-y-6">
       <div>
-        <p className="font-display text-3xl text-brand-navy sm:text-4xl">{formatGhs(selected.placeholderPriceGhs)}</p>
-        <p className="mt-1 text-xs text-brand-navy/70">{PRICE_NOTICE}</p>
+        <p className="font-display text-3xl text-brand-navy sm:text-4xl">{formatGhs(selected.priceGhs)}</p>
       </div>
 
       <div>
@@ -89,11 +88,12 @@ export function ProductBuy({
                     : "border-brand-navy/20 text-brand-navy"
                 }`}
               >
-                {option.label} — {formatGhs(option.placeholderPriceGhs)}
+                {option.label} — {formatGhs(option.priceGhs)}
               </button>
             );
           })}
         </div>
+        <SmallSizeNote className="mt-3" />
       </div>
 
       <div>

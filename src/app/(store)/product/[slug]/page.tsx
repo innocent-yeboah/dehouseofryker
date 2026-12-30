@@ -1,5 +1,16 @@
 import { ProductBuy } from "@/components/store/ProductBuy";
-import { getProductBySlug, products, sizes, type SizeId } from "@/data/ryker-catalog";
+import { SmallSizeNote } from "@/components/store/SmallSizeNote";
+import {
+  brand,
+  formatGhs,
+  fromPriceGhs,
+  getProductBySlug,
+  getSize,
+  products,
+  sizes,
+  type SizeId,
+} from "@/data/ryker-catalog";
+import { publicSiteOrigin } from "@/lib/site";
 import type { Metadata } from "next";
 import Image from "next/image";
 import { notFound } from "next/navigation";
@@ -13,6 +24,10 @@ function parseSize(value: string | undefined): SizeId | undefined {
   return sizes.some((size) => size.id === value) ? (value as SizeId) : undefined;
 }
 
+function productPriceDescription(description: string, availableSizes: SizeId[]): string {
+  return `${description} From ${formatGhs(fromPriceGhs(availableSizes))}.`;
+}
+
 export function generateStaticParams() {
   return products.map((product) => ({ slug: product.slug }));
 }
@@ -24,15 +39,16 @@ export async function generateMetadata({ params }: PageProps): Promise<Metadata>
     return { title: "Product" };
   }
   const path = `/product/${product.slug}`;
+  const description = productPriceDescription(product.description, product.availableSizes);
   return {
     title: product.name,
-    description: product.description,
+    description,
     alternates: {
       canonical: path,
     },
     openGraph: {
       title: product.name,
-      description: product.description,
+      description,
       url: path,
       type: "website",
       images: [
@@ -45,7 +61,7 @@ export async function generateMetadata({ params }: PageProps): Promise<Metadata>
     twitter: {
       card: "summary_large_image",
       title: product.name,
-      description: product.description,
+      description,
       images: [product.image],
     },
   };
@@ -59,8 +75,45 @@ export default async function ProductPage({ params, searchParams }: PageProps) {
     notFound();
   }
 
+  const origin = publicSiteOrigin();
+  const fromPrice = fromPriceGhs(product.availableSizes);
+  const highPrice = Math.max(...product.availableSizes.map((id) => getSize(id).priceGhs));
+  const jsonLd = {
+    "@context": "https://schema.org",
+    "@type": "Product",
+    name: product.name,
+    description: product.description,
+    image: `${origin}${product.image}`,
+    brand: {
+      "@type": "Brand",
+      name: brand.name,
+    },
+    offers: {
+      "@type": "AggregateOffer",
+      priceCurrency: "GHS",
+      lowPrice: fromPrice,
+      highPrice,
+      offerCount: product.availableSizes.length,
+      offers: product.availableSizes.map((id) => {
+        const option = getSize(id);
+        return {
+          "@type": "Offer",
+          name: option.label,
+          priceCurrency: "GHS",
+          price: option.priceGhs,
+          availability: "https://schema.org/InStock",
+          url: `${origin}/product/${product.slug}?size=${option.id}`,
+        };
+      }),
+    },
+  };
+
   return (
     <div className="container-lp pb-28 py-12 sm:py-16 lg:pb-16">
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
+      />
       <div className="grid gap-10 lg:grid-cols-2 lg:gap-16">
         <div className="relative aspect-[3/4] overflow-hidden bg-brand-mist">
           <Image
@@ -93,6 +146,7 @@ export default async function ProductPage({ params, searchParams }: PageProps) {
               <div>
                 <p className="text-[11px] font-semibold uppercase tracking-[0.16em] text-brand-gold-ink">Sizes</p>
                 <p className="mt-1 text-sm text-brand-navy/80">1L – 20ml</p>
+                <SmallSizeNote className="mt-2" />
               </div>
               <div>
                 <p className="text-[11px] font-semibold uppercase tracking-[0.16em] text-brand-gold-ink">Order</p>

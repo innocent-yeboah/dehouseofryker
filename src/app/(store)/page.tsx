@@ -1,17 +1,24 @@
 import { ProductCard } from "@/components/store/ProductCard";
-import { brand, featuredProducts } from "@/data/ryker-catalog";
+import { brand, featuredProducts, formatGhs, fromPriceGhs } from "@/data/ryker-catalog";
 import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
+
+const fromPrice = formatGhs(fromPriceGhs());
 
 export const metadata: Metadata = {
   title: {
     absolute: "Ryker Scent | Fragrance Oils from Accra",
   },
   description:
-    "Ryker Scent fragrance oils from Accra, Ghana. Signature perfume oils, sprays, bulk bottles, and roll-on packs.",
+    `Ryker Scent fragrance oils from Accra, Ghana. Signature perfume oils, sprays, bulk bottles, and roll-on packs from ${fromPrice}.`,
   alternates: {
     canonical: "/",
+  },
+  openGraph: {
+    title: "Ryker Scent | Fragrance Oils from Accra",
+    description:
+      `Ryker Scent fragrance oils from Accra, Ghana. Signature perfume oils, sprays, bulk bottles, and roll-on packs from ${fromPrice}.`,
   },
 };
 

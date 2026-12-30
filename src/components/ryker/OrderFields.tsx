@@ -5,8 +5,9 @@ import {
   buildOrderMessage,
   formatGhs,
   getSize,
-  PRICE_NOTICE,
+  SMALL_SIZE_NOTE,
   sizes,
+  smallSizeWhatsappUrl,
   type SizeId,
   whatsappOrderUrl,
 } from "@/data/ryker-catalog";
@@ -74,12 +75,20 @@ export function OrderFields({
             );
           })}
         </div>
+        <a
+          href={smallSizeWhatsappUrl()}
+          target="_blank"
+          rel="noopener noreferrer"
+          className="mt-2 inline-block text-sm text-deep-gold underline-offset-2 hover:underline"
+        >
+          {SMALL_SIZE_NOTE}
+        </a>
       </fieldset>
 
       <div className="flex items-center justify-between gap-3">
         <div>
-          <p className="text-xs uppercase tracking-[0.16em] text-muted">Sample price</p>
-          <p className="font-serif text-2xl text-ink">{formatGhs(selected.placeholderPriceGhs)}</p>
+          <p className="text-xs uppercase tracking-[0.16em] text-muted">Price</p>
+          <p className="font-serif text-2xl text-ink">{formatGhs(selected.priceGhs)}</p>
         </div>
         <div className="flex items-center rounded-full border border-soft-gold bg-white">
           <button
@@ -146,7 +155,6 @@ export function OrderFields({
       >
         Order on WhatsApp
       </a>
-      <p className="text-xs leading-relaxed text-muted">{PRICE_NOTICE}</p>
       <p className="sr-only">
         WhatsApp {brand.whatsappDisplay}. Message includes {itemName}, {selected.label}, quantity{" "}
         {quantity}.

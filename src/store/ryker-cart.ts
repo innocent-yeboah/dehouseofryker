@@ -123,6 +123,6 @@ export function cartSubtotal(lines: RykerCartLine[]): number {
   return sanitizeCartLines(lines).reduce((sum, line) => {
     const size = findSize(line.size);
     if (!size) return sum;
-    return sum + size.placeholderPriceGhs * line.quantity;
+    return sum + size.priceGhs * line.quantity;
   }, 0);
 }

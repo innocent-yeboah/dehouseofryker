@@ -1,10 +1,9 @@
 /**
  * Ryker Scent catalog — edit prices, sizes, and copy here.
- * All GH₵ amounts are PLACEHOLDER / SAMPLE prices until real prices are confirmed.
+ * GH₵ amounts are the confirmed house prices for each listed size.
  */
 
-export const PRICE_NOTICE =
-  "Placeholder / sample GH₵ prices — swap in confirmed prices before launch.";
+export const SMALL_SIZE_NOTE = "10ml and below? Contact the shop";
 
 export const brand = {
   name: "Ryker Scent",
@@ -23,18 +22,18 @@ export type SizeId = "1L" | "500ml" | "250ml" | "100ml" | "50ml" | "30ml" | "20m
 export type CatalogSize = {
   id: SizeId;
   label: string;
-  /** Placeholder / sample price in Ghana cedis. */
-  placeholderPriceGhs: number;
+  /** Confirmed price in Ghana cedis. */
+  priceGhs: number;
 };
 
 export const sizes: CatalogSize[] = [
-  { id: "1L", label: "1L", placeholderPriceGhs: 450 },
-  { id: "500ml", label: "500ml", placeholderPriceGhs: 250 },
-  { id: "250ml", label: "250ml", placeholderPriceGhs: 140 },
-  { id: "100ml", label: "100ml", placeholderPriceGhs: 80 },
-  { id: "50ml", label: "50ml", placeholderPriceGhs: 50 },
-  { id: "30ml", label: "30ml", placeholderPriceGhs: 35 },
-  { id: "20ml", label: "20ml", placeholderPriceGhs: 25 },
+  { id: "1L", label: "1L", priceGhs: 1300 },
+  { id: "500ml", label: "500ml", priceGhs: 770 },
+  { id: "250ml", label: "250ml", priceGhs: 385 },
+  { id: "100ml", label: "100ml", priceGhs: 180 },
+  { id: "50ml", label: "50ml", priceGhs: 110 },
+  { id: "30ml", label: "30ml", priceGhs: 80 },
+  { id: "20ml", label: "20ml", priceGhs: 60 },
 ];
 
 export const ALL_SIZE_IDS: SizeId[] = sizes.map((size) => size.id);
@@ -175,6 +174,10 @@ export function getSize(id: SizeId | string): CatalogSize {
   return size;
 }
 
+export function fromPriceGhs(availableSizes: SizeId[] = ALL_SIZE_IDS): number {
+  return Math.min(...availableSizes.map((id) => getSize(id).priceGhs));
+}
+
 export function getProductBySlug(slug: string): CatalogProduct | undefined {
   return products.find((product) => product.slug === slug);
 }
@@ -192,6 +195,12 @@ export function whatsappOrderUrl(message: string): string {
   return `https://wa.me/${brand.whatsappDigits}?text=${encodeURIComponent(message)}`;
 }
 
+export function smallSizeWhatsappUrl(): string {
+  return whatsappOrderUrl(
+    `Hello ${brand.name}, I'd like to ask about 10ml and below.`,
+  );
+}
+
 export function buildOrderMessage(input: {
   item: string;
   size: SizeId;
@@ -201,7 +210,7 @@ export function buildOrderMessage(input: {
 }): string {
   const size = getSize(input.size);
   const quantity = Math.max(1, Math.floor(input.quantity) || 1);
-  const lineTotal = size.placeholderPriceGhs * quantity;
+  const lineTotal = size.priceGhs * quantity;
   const lines = [
     `Hello ${brand.name},`,
     "",
@@ -209,7 +218,7 @@ export function buildOrderMessage(input: {
     `• Item: ${input.item}`,
     `• Size: ${size.label}`,
     `• Quantity: ${quantity}`,
-    `• Sample price: ${formatGhs(size.placeholderPriceGhs)} each (${formatGhs(lineTotal)} total) — placeholder`,
+    `• Price: ${formatGhs(size.priceGhs)} each (${formatGhs(lineTotal)} total)`,
   ];
 
   const location = input.location?.trim();
@@ -221,7 +230,7 @@ export function buildOrderMessage(input: {
     lines.push(`• Note: ${note}`);
   }
 
-  lines.push("", "Please confirm availability and the final price. Thank you.");
+  lines.push("", "Please confirm availability and delivery or pickup. Thank you.");
   return lines.join("\n");
 }
 
@@ -243,14 +252,14 @@ export function buildCartOrderMessage(input: {
     const size = findSize(line.size);
     if (!size) continue;
     const quantity = Math.max(1, Math.floor(line.quantity) || 1);
-    const lineTotal = size.placeholderPriceGhs * quantity;
+    const lineTotal = size.priceGhs * quantity;
     total += lineTotal;
     lines.push(
-      `• ${line.name} — ${size.label} × ${quantity} (${formatGhs(lineTotal)} sample)`,
+      `• ${line.name} — ${size.label} × ${quantity} (${formatGhs(lineTotal)})`,
     );
   }
 
-  lines.push(`• Sample total: ${formatGhs(total)} — placeholder`);
+  lines.push(`• Total: ${formatGhs(total)}`);
 
   const location = input.location?.trim();
   const note = input.note?.trim();
@@ -261,6 +270,6 @@ export function buildCartOrderMessage(input: {
     lines.push(`• Note: ${note}`);
   }
 
-  lines.push("", "Please confirm availability and the final price. Thank you.");
+  lines.push("", "Please confirm availability and delivery or pickup. Thank you.");
   return lines.join("\n");
 }
