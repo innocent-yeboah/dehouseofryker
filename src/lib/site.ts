@@ -1,5 +1,5 @@
 /** Shop line for calls, WhatsApp, and manual MoMo. Digits only, no leading plus. */
-export const SHOP_MSISDN = "233533304602";
+export const SHOP_MSISDN = "233554885914";
 
 function envOr(value: string | undefined, fallback: string): string {
   return value?.trim() || fallback;

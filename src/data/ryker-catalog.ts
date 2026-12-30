@@ -12,8 +12,8 @@ export const brand = {
   labelName: "RYKER SCENTS",
   tagline: "FRAGRANCES · BEAUTY · STYLE",
   location: "Accra, Ghana",
-  whatsappDigits: "233533304602",
-  whatsappDisplay: "+233 53 330 4602",
+  whatsappDigits: "233554885914",
+  whatsappDisplay: "+233 55 488 5914",
   hours: "Monday–Saturday, 10:00–19:00",
 } as const;
 

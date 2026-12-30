@@ -95,9 +95,8 @@ export default function HomePage() {
           <p className="badge-authentic justify-center">Genuine Ryker Scent</p>
           <h2 className="section-heading mt-4">Packed with care</h2>
           <p className="mt-4 text-brand-navy/75">
-            Every bottle we sell is a real Ryker Scent product from Accra. We stand behind our oils,
-            sprays, and roll-on packs with a clear guarantee — because trust is the foundation of
-            fragrance.
+            Ryker Scent sells genuine fragrance oils, perfume sprays, and roll-on packs. Every product
+            we list is quality guaranteed.
           </p>
           <Link className="btn-secondary mt-8" href="/authenticity">
             Read our guarantee
