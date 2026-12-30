@@ -28,7 +28,7 @@ export function QuickOrder() {
         </div>
         <div className="rounded-3xl border border-soft-gold bg-ivory p-5 shadow-sm sm:p-6">
           <p className="font-serif text-2xl text-ink">Ryker Scent Fragrance Oil</p>
-          <p className="mt-1 text-sm text-muted">All seven sizes available to order.</p>
+          <p className="mt-1 text-sm text-muted">All various sizes available to order.</p>
           <div className="mt-5">
             <OrderFields
               itemName="Ryker Scent Fragrance Oil"

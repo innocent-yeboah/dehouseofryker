@@ -20,7 +20,7 @@ export default function AboutPage() {
           clients in Accra and across Ghana. The house line is {brand.labelName} — {brand.tagline}.
         </p>
         <p>
-          Based in {brand.location}, we offer seven sizes — 1L, 500ml, 250ml, 100ml, 50ml, 30ml, and
+          Based in {brand.location}, we offer various sizes — 1L, 500ml, 250ml, 100ml, 50ml, 30ml, and
           20ml — so you can order a personal bottle, a gift, or bulk oil for refill and resale.
         </p>
         <p>
