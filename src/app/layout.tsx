@@ -39,7 +39,7 @@ export const metadata: Metadata = {
         url: "/images/ryker/glass-gold-cap-oil.jpg",
         width: 1312,
         height: 1199,
-        alt: "Ryker Scent Bulk Fragrance Oil glass bottle with gold cap",
+        alt: "Ryker Scent Bulk Fragrance Oil",
       },
     ],
   },

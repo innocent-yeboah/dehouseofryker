@@ -52,10 +52,7 @@ export const MINI_PACK_SIZE_IDS: SizeId[] = ["6ml", "3ml"];
 export const ALL_SIZE_IDS: SizeId[] = BULK_SIZE_IDS;
 export const PACK_PIECES = 50;
 
-export type ProductCategory =
-  | "Bulk Fragrance Oil"
-  | "Perfume Sprays"
-  | "Mixed Fragrance Oil";
+export type ProductCategory = "Bulk Fragrance Oil" | "Mixed Fragrance Oil";
 
 export type CatalogProduct = {
   id: string;
@@ -77,69 +74,68 @@ export type CatalogProduct = {
 export const products: CatalogProduct[] = [
   {
     id: "bulk-aluminum-large",
-    slug: "bulk-fragrance-oil-large",
-    previousSlugs: ["bulk-aluminum-large"],
+    slug: "bulk-fragrance-oil-1",
+    previousSlugs: ["bulk-aluminum-large", "bulk-fragrance-oil-large"],
     name: "Bulk Fragrance Oil",
-    subtitle: "Large aluminum bottle",
     category: "Bulk Fragrance Oil",
     description:
-      "Large silver aluminum bottle of undiluted Ryker Scent fragrance oil for refill, wholesale, and high-volume use.",
+      "Undiluted Ryker Scent Bulk Fragrance Oil for refill, wholesale, and high-volume use.",
     image: "/images/ryker/bulk-aluminum-large.jpg",
-    imageAlt: "Large silver aluminum Ryker Scent Bulk Fragrance Oil bottle with white cap",
+    imageAlt: "Ryker Scent Bulk Fragrance Oil",
     defaultSize: "1L",
     availableSizes: BULK_SIZE_IDS,
     featured: true,
   },
   {
     id: "bulk-aluminum-tall",
-    slug: "bulk-fragrance-oil-tall",
-    previousSlugs: ["bulk-aluminum-tall"],
+    slug: "bulk-fragrance-oil-2",
+    previousSlugs: ["bulk-aluminum-tall", "bulk-fragrance-oil-tall"],
     name: "Bulk Fragrance Oil",
-    subtitle: "Tall aluminum bottle",
     category: "Bulk Fragrance Oil",
     description:
-      "Tall silver aluminum bulk bottle of Ryker Scent fragrance oil, packed for shops, resellers, and studio blending.",
+      "Undiluted Ryker Scent Bulk Fragrance Oil, packed for shops, resellers, and studio blending.",
     image: "/images/ryker/bulk-aluminum-tall.jpg",
-    imageAlt: "Tall silver aluminum Ryker Scent Bulk Fragrance Oil bottle with white cap",
+    imageAlt: "Ryker Scent Bulk Fragrance Oil",
     defaultSize: "500ml",
     availableSizes: BULK_SIZE_IDS,
   },
   {
     id: "signature-glass-oil",
-    slug: "bulk-fragrance-oil-glass",
-    previousSlugs: ["signature-glass-oil"],
+    slug: "bulk-fragrance-oil-3",
+    previousSlugs: ["signature-glass-oil", "bulk-fragrance-oil-glass"],
     name: "Bulk Fragrance Oil",
-    subtitle: "Glass bottle, gold cap",
     category: "Bulk Fragrance Oil",
     description:
-      "Clear glass bottle with a gold cap, filled with golden Ryker Scent fragrance oil. The signature house presentation.",
+      "Undiluted Ryker Scent Bulk Fragrance Oil. The signature house presentation.",
     image: "/images/ryker/glass-gold-cap-oil.jpg",
-    imageAlt: "Clear glass Ryker Scent Bulk Fragrance Oil bottle with gold cap",
+    imageAlt: "Ryker Scent Bulk Fragrance Oil",
     defaultSize: "100ml",
     availableSizes: BULK_SIZE_IDS,
     featured: true,
   },
   {
     id: "perfume-spray-clear",
-    slug: "perfume-spray-clear",
-    name: "Clear Perfume Spray",
-    category: "Perfume Sprays",
+    slug: "bulk-fragrance-oil-4",
+    previousSlugs: ["perfume-spray-clear"],
+    name: "Bulk Fragrance Oil",
+    category: "Bulk Fragrance Oil",
     description:
-      "Clear glass perfume spray with a white cap and clear fragrance liquid, ready to wear.",
+      "Undiluted Ryker Scent Bulk Fragrance Oil, ready to wear.",
     image: "/images/ryker/spray-clear.jpg",
-    imageAlt: "Clear glass Ryker Scent perfume spray bottle with white cap and clear liquid",
+    imageAlt: "Ryker Scent Bulk Fragrance Oil",
     defaultSize: "50ml",
     availableSizes: BULK_SIZE_IDS,
   },
   {
     id: "perfume-spray-golden",
-    slug: "perfume-spray-golden",
-    name: "Golden Perfume Spray",
-    category: "Perfume Sprays",
+    slug: "bulk-fragrance-oil-5",
+    previousSlugs: ["perfume-spray-golden"],
+    name: "Bulk Fragrance Oil",
+    category: "Bulk Fragrance Oil",
     description:
-      "Clear glass perfume spray with a white cap and golden fragrance liquid, ready to wear.",
+      "Undiluted Ryker Scent Bulk Fragrance Oil, ready to wear.",
     image: "/images/ryker/spray-golden.jpg",
-    imageAlt: "Clear glass Ryker Scent perfume spray bottle with white cap and golden liquid",
+    imageAlt: "Ryker Scent Bulk Fragrance Oil",
     defaultSize: "50ml",
     availableSizes: BULK_SIZE_IDS,
     featured: true,
@@ -180,7 +176,6 @@ export const products: CatalogProduct[] = [
 
 export const categories: ProductCategory[] = [
   "Bulk Fragrance Oil",
-  "Perfume Sprays",
   "Mixed Fragrance Oil",
 ];
 

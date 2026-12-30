@@ -29,7 +29,7 @@ export default function HomePage() {
         <div className="absolute inset-x-0 bottom-0 top-16 animate-hero-ken sm:inset-0">
           <Image
             src="/images/ryker/hero-gold-cap.jpg"
-            alt="Ryker Scent Bulk Fragrance Oil glass bottle with gold cap"
+            alt="Ryker Scent Bulk Fragrance Oil"
             fill
             priority
             sizes="100vw"
@@ -58,7 +58,7 @@ export default function HomePage() {
             <div className="mt-8 flex w-full animate-fade-up flex-col gap-3 sm:mt-9 sm:w-auto sm:flex-row sm:flex-wrap [animation-delay:280ms]">
               <Link
                 className="btn-primary w-full justify-center px-8 py-3.5 text-base shadow-[0_8px_30px_rgba(201,169,98,0.35)] sm:w-auto"
-                href="/product/bulk-fragrance-oil-glass"
+                href="/product/bulk-fragrance-oil-3"
               >
                 Discover the signature oil
               </Link>

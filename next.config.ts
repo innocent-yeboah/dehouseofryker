@@ -37,9 +37,14 @@ const nextConfig: NextConfig = {
   poweredByHeader: false,
   async redirects() {
     return [
-      { source: "/product/bulk-aluminum-large", destination: "/product/bulk-fragrance-oil-large", permanent: true },
-      { source: "/product/bulk-aluminum-tall", destination: "/product/bulk-fragrance-oil-tall", permanent: true },
-      { source: "/product/signature-glass-oil", destination: "/product/bulk-fragrance-oil-glass", permanent: true },
+      { source: "/product/bulk-aluminum-large", destination: "/product/bulk-fragrance-oil-1", permanent: true },
+      { source: "/product/bulk-fragrance-oil-large", destination: "/product/bulk-fragrance-oil-1", permanent: true },
+      { source: "/product/bulk-aluminum-tall", destination: "/product/bulk-fragrance-oil-2", permanent: true },
+      { source: "/product/bulk-fragrance-oil-tall", destination: "/product/bulk-fragrance-oil-2", permanent: true },
+      { source: "/product/signature-glass-oil", destination: "/product/bulk-fragrance-oil-3", permanent: true },
+      { source: "/product/bulk-fragrance-oil-glass", destination: "/product/bulk-fragrance-oil-3", permanent: true },
+      { source: "/product/perfume-spray-clear", destination: "/product/bulk-fragrance-oil-4", permanent: true },
+      { source: "/product/perfume-spray-golden", destination: "/product/bulk-fragrance-oil-5", permanent: true },
       { source: "/product/roll-on-pack-12", destination: "/product/mixed-fragrance-oil-pack", permanent: true },
       { source: "/product/roll-on-bulk-bags", destination: "/product/mixed-fragrance-oil-mini", permanent: true },
     ];
