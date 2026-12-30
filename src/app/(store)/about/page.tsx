@@ -3,7 +3,8 @@ import type { Metadata } from "next";
 
 export const metadata: Metadata = {
   title: "About",
-  description: "About Ryker Scent, a fragrance house in Accra, Ghana.",
+  description:
+    "Ryker Scent is a legendary brand in perfumery, known for top-notch customization, formulation, and production.",
   alternates: {
     canonical: "/about",
   },
@@ -16,17 +17,14 @@ export default function AboutPage() {
       <h1 className="section-heading mt-2">About {brand.name}</h1>
       <div className="mt-8 space-y-4 text-sm leading-relaxed text-brand-navy/80">
         <p>
-          {brand.name} prepares undiluted fragrance oils, perfume sprays, and roll-on packs for
-          clients in Accra and across Ghana. The house line is {brand.labelName} — {brand.tagline}.
+          Ryker Scent is a legendary brand in perfumery, known for top-notch customization,
+          formulation, and production.
         </p>
         <p>
-          Based in {brand.location}, we offer various sizes — 1L, 500ml, 250ml, 100ml, 50ml, 30ml, and
-          20ml — so you can order a personal bottle, a gift, or bulk oil for refill and resale.
+          Ryker Scent offers undiluted fragrance oil, lasting spray perfumes, and cosmetics in
+          wholesale and retail.
         </p>
-        <p>
-          Orders are confirmed on WhatsApp at {brand.whatsappDisplay}. We agree availability, final
-          price, and delivery or pickup before dispatch.
-        </p>
+        <p>Head office in Accra, Ghana, and branches across Africa.</p>
       </div>
     </div>
   );
