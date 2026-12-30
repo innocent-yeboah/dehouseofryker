@@ -2,7 +2,7 @@
 
 import { create } from "zustand";
 import { persist } from "zustand/middleware";
-import { findSize, isSizeId, type SizeId } from "@/data/ryker-catalog";
+import { findSize, getProductById, isSizeId, productDisplayName, type SizeId } from "@/data/ryker-catalog";
 
 export type RykerCartLine = {
   key: string;
@@ -47,6 +47,11 @@ export function sanitizeCartLines(value: unknown): RykerCartLine[] {
     if (typeof line.category !== "string") continue;
     if (typeof line.image !== "string" || !line.image) continue;
 
+    const product = getProductById(line.productId);
+    if (product?.priceOnRequest) continue;
+    if (product && !product.availableSizes.includes(line.size)) continue;
+    if (product && findSize(line.size)?.priceGhs == null) continue;
+
     const quantity = Math.max(1, Math.floor(Number(line.quantity)) || 1);
     const key =
       typeof line.key === "string" && line.key
@@ -56,10 +61,10 @@ export function sanitizeCartLines(value: unknown): RykerCartLine[] {
     lines.push({
       key,
       productId: line.productId,
-      slug: line.slug,
-      name: line.name,
-      category: line.category,
-      image: line.image,
+      slug: product?.slug ?? line.slug,
+      name: product ? productDisplayName(product) : line.name,
+      category: product?.category ?? line.category,
+      image: product?.image ?? line.image,
       size: line.size,
       quantity,
     });
@@ -73,6 +78,13 @@ export const useRykerCart = create<RykerCartState>()(
       lines: [],
       add: (line, quantity = 1) => {
         if (!isSizeId(line.size)) {
+          return;
+        }
+        const product = getProductById(line.productId);
+        if (product?.priceOnRequest) {
+          return;
+        }
+        if (product && !product.availableSizes.includes(line.size)) {
           return;
         }
         const qty = Math.max(1, Math.floor(quantity) || 1);
@@ -123,6 +135,7 @@ export function cartSubtotal(lines: RykerCartLine[]): number {
   return sanitizeCartLines(lines).reduce((sum, line) => {
     const size = findSize(line.size);
     if (!size) return sum;
+    if (typeof size.priceGhs !== "number") return sum;
     return sum + size.priceGhs * line.quantity;
   }, 0);
 }

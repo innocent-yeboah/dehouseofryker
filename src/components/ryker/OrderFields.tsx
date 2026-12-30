@@ -88,7 +88,9 @@ export function OrderFields({
       <div className="flex items-center justify-between gap-3">
         <div>
           <p className="text-xs uppercase tracking-[0.16em] text-muted">Price</p>
-          <p className="font-serif text-2xl text-ink">{formatGhs(selected.priceGhs)}</p>
+          <p className="font-serif text-2xl text-ink">
+            {typeof selected.priceGhs === "number" ? formatGhs(selected.priceGhs) : "Contact the shop"}
+          </p>
         </div>
         <div className="flex items-center rounded-full border border-soft-gold bg-white">
           <button
