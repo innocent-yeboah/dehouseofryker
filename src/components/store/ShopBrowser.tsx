@@ -9,6 +9,7 @@ import {
   type ProductCategory,
   type SizeId,
 } from "@/data/ryker-catalog";
+
 import { useMemo, useState } from "react";
 
 export function ShopBrowser() {

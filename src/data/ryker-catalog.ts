@@ -17,13 +17,22 @@ export const brand = {
   hours: "Monday–Saturday, 10:00–19:00",
 } as const;
 
-export type SizeId = "1L" | "500ml" | "250ml" | "100ml" | "50ml" | "30ml" | "20ml";
+export type SizeId =
+  | "1L"
+  | "500ml"
+  | "250ml"
+  | "100ml"
+  | "50ml"
+  | "30ml"
+  | "20ml"
+  | "6ml"
+  | "3ml";
 
 export type CatalogSize = {
   id: SizeId;
   label: string;
-  /** Confirmed price in Ghana cedis. */
-  priceGhs: number;
+  /** Confirmed price in Ghana cedis. Null means contact the shop. */
+  priceGhs: number | null;
 };
 
 export const sizes: CatalogSize[] = [
@@ -34,66 +43,79 @@ export const sizes: CatalogSize[] = [
   { id: "50ml", label: "50ml", priceGhs: 110 },
   { id: "30ml", label: "30ml", priceGhs: 80 },
   { id: "20ml", label: "20ml", priceGhs: 60 },
+  { id: "6ml", label: "6ml", priceGhs: null },
+  { id: "3ml", label: "3ml", priceGhs: null },
 ];
 
-export const ALL_SIZE_IDS: SizeId[] = sizes.map((size) => size.id);
+export const BULK_SIZE_IDS: SizeId[] = ["1L", "500ml", "250ml", "100ml", "50ml", "30ml", "20ml"];
+export const MINI_PACK_SIZE_IDS: SizeId[] = ["6ml", "3ml"];
+export const ALL_SIZE_IDS: SizeId[] = BULK_SIZE_IDS;
+export const PACK_PIECES = 50;
 
 export type ProductCategory =
-  | "Bulk Aluminum Oils"
-  | "Signature Glass Fragrance Oils"
+  | "Bulk Fragrance Oil"
   | "Perfume Sprays"
-  | "Roll-On Oil Packs";
+  | "Mixed Fragrance Oil";
 
 export type CatalogProduct = {
   id: string;
   slug: string;
+  previousSlugs?: string[];
   name: string;
+  subtitle?: string;
   category: ProductCategory;
   description: string;
   image: string;
   imageAlt: string;
   defaultSize: SizeId;
   availableSizes: SizeId[];
+  packPieces?: number;
   featured?: boolean;
 };
 
 export const products: CatalogProduct[] = [
   {
     id: "bulk-aluminum-large",
-    slug: "bulk-aluminum-large",
-    name: "Bulk Aluminum Fragrance Oil",
-    category: "Bulk Aluminum Oils",
+    slug: "bulk-fragrance-oil-large",
+    previousSlugs: ["bulk-aluminum-large"],
+    name: "Bulk Fragrance Oil",
+    subtitle: "Large aluminum bottle",
+    category: "Bulk Fragrance Oil",
     description:
       "Large silver aluminum bottle of undiluted Ryker Scent fragrance oil for refill, wholesale, and high-volume use.",
     image: "/images/ryker/bulk-aluminum-large.jpg",
-    imageAlt: "Large silver aluminum Ryker Scent bulk fragrance oil bottle with white cap",
+    imageAlt: "Large silver aluminum Ryker Scent Bulk Fragrance Oil bottle with white cap",
     defaultSize: "1L",
-    availableSizes: ALL_SIZE_IDS,
+    availableSizes: BULK_SIZE_IDS,
     featured: true,
   },
   {
     id: "bulk-aluminum-tall",
-    slug: "bulk-aluminum-tall",
-    name: "Tall Aluminum Bulk Oil",
-    category: "Bulk Aluminum Oils",
+    slug: "bulk-fragrance-oil-tall",
+    previousSlugs: ["bulk-aluminum-tall"],
+    name: "Bulk Fragrance Oil",
+    subtitle: "Tall aluminum bottle",
+    category: "Bulk Fragrance Oil",
     description:
       "Tall silver aluminum bulk bottle of Ryker Scent fragrance oil, packed for shops, resellers, and studio blending.",
     image: "/images/ryker/bulk-aluminum-tall.jpg",
-    imageAlt: "Tall silver aluminum Ryker Scent bulk fragrance oil bottle with white cap",
+    imageAlt: "Tall silver aluminum Ryker Scent Bulk Fragrance Oil bottle with white cap",
     defaultSize: "500ml",
-    availableSizes: ALL_SIZE_IDS,
+    availableSizes: BULK_SIZE_IDS,
   },
   {
     id: "signature-glass-oil",
-    slug: "signature-glass-oil",
-    name: "Signature Glass Fragrance Oil",
-    category: "Signature Glass Fragrance Oils",
+    slug: "bulk-fragrance-oil-glass",
+    previousSlugs: ["signature-glass-oil"],
+    name: "Bulk Fragrance Oil",
+    subtitle: "Glass bottle, gold cap",
+    category: "Bulk Fragrance Oil",
     description:
       "Clear glass bottle with a gold cap, filled with golden Ryker Scent fragrance oil. The signature house presentation.",
     image: "/images/ryker/glass-gold-cap-oil.jpg",
-    imageAlt: "Clear glass Ryker Scent bottle with gold cap filled with golden fragrance oil",
+    imageAlt: "Clear glass Ryker Scent Bulk Fragrance Oil bottle with gold cap",
     defaultSize: "100ml",
-    availableSizes: ALL_SIZE_IDS,
+    availableSizes: BULK_SIZE_IDS,
     featured: true,
   },
   {
@@ -106,7 +128,7 @@ export const products: CatalogProduct[] = [
     image: "/images/ryker/spray-clear.jpg",
     imageAlt: "Clear glass Ryker Scent perfume spray bottle with white cap and clear liquid",
     defaultSize: "50ml",
-    availableSizes: ALL_SIZE_IDS,
+    availableSizes: BULK_SIZE_IDS,
   },
   {
     id: "perfume-spray-golden",
@@ -118,42 +140,54 @@ export const products: CatalogProduct[] = [
     image: "/images/ryker/spray-golden.jpg",
     imageAlt: "Clear glass Ryker Scent perfume spray bottle with white cap and golden liquid",
     defaultSize: "50ml",
-    availableSizes: ALL_SIZE_IDS,
+    availableSizes: BULK_SIZE_IDS,
     featured: true,
   },
   {
     id: "roll-on-pack-12",
-    slug: "roll-on-pack-12",
-    name: "12-Piece Roll-On Pack",
-    category: "Roll-On Oil Packs",
+    slug: "mixed-fragrance-oil-pack",
+    previousSlugs: ["roll-on-pack-12"],
+    name: "Mixed Fragrance Oil",
+    subtitle: "50 pieces per pack",
+    category: "Mixed Fragrance Oil",
     description:
-      "Clear zip-lock pack of 12 roll-on perfume oil bottles. Undiluted fragrance oils for men and women.",
+      "Mixed Fragrance Oil pack with 50 pieces per pack. Undiluted fragrance oils for men and women.",
     image: "/images/ryker/roll-on-pack-12.jpg",
-    imageAlt: "Clear zip-lock pack of 12 Ryker Scent roll-on perfume oil bottles",
+    imageAlt: "Ryker Scent Mixed Fragrance Oil pack with 50 pieces",
     defaultSize: "20ml",
-    availableSizes: ALL_SIZE_IDS,
+    availableSizes: BULK_SIZE_IDS,
+    packPieces: PACK_PIECES,
     featured: true,
   },
   {
     id: "roll-on-bulk-bags",
-    slug: "roll-on-bulk-bags",
-    name: "Bulk Mini Roll-On Bags",
-    category: "Roll-On Oil Packs",
+    slug: "mixed-fragrance-oil-mini",
+    previousSlugs: ["roll-on-bulk-bags"],
+    name: "Mixed Fragrance Oil",
+    subtitle: "50 pieces per pack · 6ml–3ml",
+    category: "Mixed Fragrance Oil",
     description:
-      "Two bulk zip-lock bags of assorted mini roll-on perfume oil bottles for gifting, retail, and events.",
+      "Smallest Mixed Fragrance Oil pack with 50 pieces per pack, in 6ml to 3ml sizes, for gifting, retail, and events.",
     image: "/images/ryker/roll-on-bulk-bags.jpg",
-    imageAlt: "Two bulk zip-lock bags of assorted Ryker Scent mini roll-on perfume oil bottles",
-    defaultSize: "20ml",
-    availableSizes: ALL_SIZE_IDS,
+    imageAlt: "Ryker Scent Mixed Fragrance Oil mini pack, 50 pieces, 6ml to 3ml",
+    defaultSize: "6ml",
+    availableSizes: MINI_PACK_SIZE_IDS,
+    packPieces: PACK_PIECES,
   },
 ];
 
 export const categories: ProductCategory[] = [
-  "Bulk Aluminum Oils",
-  "Signature Glass Fragrance Oils",
+  "Bulk Fragrance Oil",
   "Perfume Sprays",
-  "Roll-On Oil Packs",
+  "Mixed Fragrance Oil",
 ];
+
+export const productSlugRedirects = products.flatMap((product) =>
+  (product.previousSlugs ?? []).map((from) => ({
+    from,
+    to: product.slug,
+  })),
+);
 
 export const featuredProducts = products.filter((product) => product.featured);
 
@@ -174,12 +208,40 @@ export function getSize(id: SizeId | string): CatalogSize {
   return size;
 }
 
-export function fromPriceGhs(availableSizes: SizeId[] = ALL_SIZE_IDS): number {
-  return Math.min(...availableSizes.map((id) => getSize(id).priceGhs));
+export function fromPriceGhs(availableSizes: SizeId[] = ALL_SIZE_IDS): number | null {
+  const prices = availableSizes
+    .map((id) => getSize(id).priceGhs)
+    .filter((price): price is number => typeof price === "number");
+  if (prices.length === 0) {
+    return null;
+  }
+  return Math.min(...prices);
+}
+
+export function catalogFromPriceGhs(): number {
+  const price = fromPriceGhs();
+  if (price == null) {
+    throw new Error("Catalog is missing a confirmed from-price.");
+  }
+  return price;
 }
 
 export function getProductBySlug(slug: string): CatalogProduct | undefined {
-  return products.find((product) => product.slug === slug);
+  return products.find(
+    (product) => product.slug === slug || product.previousSlugs?.includes(slug),
+  );
+}
+
+export function getProductById(id: string): CatalogProduct | undefined {
+  return products.find((product) => product.id === id);
+}
+
+export function productDisplayName(product: CatalogProduct): string {
+  return product.subtitle ? `${product.name} (${product.subtitle})` : product.name;
+}
+
+export function pricedSizeGhs(id: SizeId | string): number | null {
+  return findSize(id)?.priceGhs ?? null;
 }
 
 export function formatGhs(amount: number): string {
@@ -210,7 +272,6 @@ export function buildOrderMessage(input: {
 }): string {
   const size = getSize(input.size);
   const quantity = Math.max(1, Math.floor(input.quantity) || 1);
-  const lineTotal = size.priceGhs * quantity;
   const lines = [
     `Hello ${brand.name},`,
     "",
@@ -218,8 +279,13 @@ export function buildOrderMessage(input: {
     `• Item: ${input.item}`,
     `• Size: ${size.label}`,
     `• Quantity: ${quantity}`,
-    `• Price: ${formatGhs(size.priceGhs)} each (${formatGhs(lineTotal)} total)`,
   ];
+  if (typeof size.priceGhs === "number") {
+    const lineTotal = size.priceGhs * quantity;
+    lines.push(`• Price: ${formatGhs(size.priceGhs)} each (${formatGhs(lineTotal)} total)`);
+  } else {
+    lines.push("• Price: Contact the shop");
+  }
 
   const location = input.location?.trim();
   const note = input.note?.trim();
@@ -252,6 +318,10 @@ export function buildCartOrderMessage(input: {
     const size = findSize(line.size);
     if (!size) continue;
     const quantity = Math.max(1, Math.floor(line.quantity) || 1);
+    if (typeof size.priceGhs !== "number") {
+      lines.push(`• ${line.name} — ${size.label} × ${quantity} (contact the shop)`);
+      continue;
+    }
     const lineTotal = size.priceGhs * quantity;
     total += lineTotal;
     lines.push(

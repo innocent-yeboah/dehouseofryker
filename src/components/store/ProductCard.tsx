@@ -1,4 +1,9 @@
-import { formatGhs, fromPriceGhs, getSize, type CatalogProduct } from "@/data/ryker-catalog";
+import {
+  formatGhs,
+  fromPriceGhs,
+  getSize,
+  type CatalogProduct,
+} from "@/data/ryker-catalog";
 import Image from "next/image";
 import Link from "next/link";
 
@@ -16,8 +21,14 @@ export function ProductCard({
   const fromPrice = fromPriceGhs(product.availableSizes);
   const fromSize =
     product.availableSizes.find((id) => getSize(id).priceGhs === fromPrice) ?? selectedSize;
-  const price = size ? getSize(selectedSize).priceGhs : fromPrice;
+  const selectedPrice = getSize(selectedSize).priceGhs;
   const href = size ? `/product/${product.slug}?size=${selectedSize}` : `/product/${product.slug}`;
+  const priceLabel =
+    size && typeof selectedPrice === "number"
+      ? formatGhs(selectedPrice)
+      : typeof fromPrice === "number"
+        ? `From ${formatGhs(fromPrice)}`
+        : "Contact the shop";
 
   return (
     <Link className="group block" href={href}>
@@ -36,8 +47,14 @@ export function ProductCard({
       <Heading className="mt-0.5 font-display text-base text-brand-navy sm:mt-1 sm:text-xl">
         {product.name}
       </Heading>
+      {product.subtitle ? (
+        <p className="mt-0.5 text-xs text-brand-navy/70">{product.subtitle}</p>
+      ) : null}
+      {product.packPieces ? (
+        <p className="mt-0.5 text-xs font-medium text-brand-navy/80">{product.packPieces} pieces per pack</p>
+      ) : null}
       <p className="mt-0.5 text-xs text-brand-navy/70 sm:mt-1 sm:text-sm">
-        {size ? formatGhs(price) : `From ${formatGhs(price)}`}
+        {priceLabel}
         <span className="ml-2 text-brand-navy/70">{size ? selectedSize : fromSize}</span>
       </p>
     </Link>

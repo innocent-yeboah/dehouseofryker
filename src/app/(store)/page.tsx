@@ -1,24 +1,24 @@
 import { ProductCard } from "@/components/store/ProductCard";
-import { brand, featuredProducts, formatGhs, fromPriceGhs } from "@/data/ryker-catalog";
+import { brand, catalogFromPriceGhs, featuredProducts, formatGhs } from "@/data/ryker-catalog";
 import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
 
-const fromPrice = formatGhs(fromPriceGhs());
+const fromPrice = formatGhs(catalogFromPriceGhs());
 
 export const metadata: Metadata = {
   title: {
-    absolute: "Ryker Scent | Fragrance Oils from Accra",
+    absolute: "Ryker Scent | Fragrance Oils in Accra",
   },
   description:
-    `Ryker Scent fragrance oils from Accra, Ghana. Signature perfume oils, sprays, bulk bottles, and roll-on packs from ${fromPrice}.`,
+    `Ryker Scent fragrance oils in Accra, Ghana. Signature perfume oils, sprays, bulk bottles, and roll-on packs from ${fromPrice}.`,
   alternates: {
     canonical: "/",
   },
   openGraph: {
-    title: "Ryker Scent | Fragrance Oils from Accra",
+    title: "Ryker Scent | Fragrance Oils in Accra",
     description:
-      `Ryker Scent fragrance oils from Accra, Ghana. Signature perfume oils, sprays, bulk bottles, and roll-on packs from ${fromPrice}.`,
+      `Ryker Scent fragrance oils in Accra, Ghana. Signature perfume oils, sprays, bulk bottles, and roll-on packs from ${fromPrice}.`,
   },
 };
 
@@ -29,7 +29,7 @@ export default function HomePage() {
         <div className="absolute inset-x-0 bottom-0 top-16 animate-hero-ken sm:inset-0">
           <Image
             src="/images/ryker/hero-gold-cap.jpg"
-            alt="Ryker Scent signature glass fragrance oil bottle with gold cap"
+            alt="Ryker Scent Bulk Fragrance Oil glass bottle with gold cap"
             fill
             priority
             sizes="100vw"
@@ -58,7 +58,7 @@ export default function HomePage() {
             <div className="mt-8 flex w-full animate-fade-up flex-col gap-3 sm:mt-9 sm:w-auto sm:flex-row sm:flex-wrap [animation-delay:280ms]">
               <Link
                 className="btn-primary w-full justify-center px-8 py-3.5 text-base shadow-[0_8px_30px_rgba(201,169,98,0.35)] sm:w-auto"
-                href="/product/signature-glass-oil"
+                href="/product/bulk-fragrance-oil-glass"
               >
                 Discover the signature oil
               </Link>

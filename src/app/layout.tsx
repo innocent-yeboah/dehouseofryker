@@ -1,10 +1,10 @@
 import type { Metadata } from "next";
 import { Inter, Playfair_Display } from "next/font/google";
-import { formatGhs, fromPriceGhs } from "@/data/ryker-catalog";
+import { catalogFromPriceGhs, formatGhs } from "@/data/ryker-catalog";
 import { resolveSiteUrl } from "@/lib/site";
 import "./globals.css";
 
-const fromPrice = formatGhs(fromPriceGhs());
+const fromPrice = formatGhs(catalogFromPriceGhs());
 
 const inter = Inter({
   subsets: ["latin"],
@@ -21,16 +21,16 @@ const playfair = Playfair_Display({
 export const metadata: Metadata = {
   metadataBase: new URL(resolveSiteUrl()),
   title: {
-    default: "Ryker Scent | Fragrance Oils from Accra",
+    default: "Ryker Scent | Fragrance Oils in Accra",
     template: "%s · Ryker Scent",
   },
   description:
-    "Ryker Scent fragrance oils from Accra, Ghana. Order 1L, 500ml, 250ml, 100ml, 50ml, 30ml, and 20ml sizes on WhatsApp.",
+    "Ryker Scent fragrance oils in Accra, Ghana. Order 1L, 500ml, 250ml, 100ml, 50ml, 30ml, and 20ml sizes on WhatsApp.",
   applicationName: "Ryker Scent",
   openGraph: {
     title: "Ryker Scent",
     description:
-      `Undiluted fragrance oils, perfume sprays, and roll-on packs from Accra, from ${fromPrice}. Order on WhatsApp.`,
+      `Undiluted fragrance oils, perfume sprays, and mixed fragrance oil packs in Accra, from ${fromPrice}. Order on WhatsApp.`,
     type: "website",
     locale: "en_GH",
     siteName: "Ryker Scent",
@@ -39,7 +39,7 @@ export const metadata: Metadata = {
         url: "/images/ryker/glass-gold-cap-oil.jpg",
         width: 1312,
         height: 1199,
-        alt: "Ryker Scent signature glass fragrance oil",
+        alt: "Ryker Scent Bulk Fragrance Oil glass bottle with gold cap",
       },
     ],
   },
@@ -47,7 +47,7 @@ export const metadata: Metadata = {
     card: "summary_large_image",
     title: "Ryker Scent",
     description:
-      `Undiluted fragrance oils, perfume sprays, and roll-on packs from Accra, from ${fromPrice}. Order on WhatsApp.`,
+      `Undiluted fragrance oils, perfume sprays, and mixed fragrance oil packs in Accra, from ${fromPrice}. Order on WhatsApp.`,
     images: ["/images/ryker/glass-gold-cap-oil.jpg"],
   },
 };

@@ -78,6 +78,7 @@ export function CartView() {
             const size = findSize(line.size);
             if (!size) return null;
             const unit = size.priceGhs;
+            if (typeof unit !== "number") return null;
             return (
               <li key={line.key} className="flex gap-4 border-b border-brand-navy/10 pb-6">
                 <div className="relative h-28 w-24 shrink-0 overflow-hidden bg-brand-mist">

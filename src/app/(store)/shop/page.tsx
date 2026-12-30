@@ -1,9 +1,9 @@
 import { ShopBrowser } from "@/components/store/ShopBrowser";
 import { SmallSizeNote } from "@/components/store/SmallSizeNote";
-import { formatGhs, fromPriceGhs } from "@/data/ryker-catalog";
+import { catalogFromPriceGhs, formatGhs } from "@/data/ryker-catalog";
 import type { Metadata } from "next";
 
-const fromPrice = formatGhs(fromPriceGhs());
+const fromPrice = formatGhs(catalogFromPriceGhs());
 
 export const metadata: Metadata = {
   title: "Shop",

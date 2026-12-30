@@ -25,7 +25,17 @@ function parseSize(value: string | undefined): SizeId | undefined {
 }
 
 function productPriceDescription(description: string, availableSizes: SizeId[]): string {
-  return `${description} From ${formatGhs(fromPriceGhs(availableSizes))}.`;
+  const fromPrice = fromPriceGhs(availableSizes);
+  if (fromPrice == null) {
+    return `${description} Contact the shop for pricing.`;
+  }
+  return `${description} From ${formatGhs(fromPrice)}.`;
+}
+
+function sizeRangeLabel(availableSizes: SizeId[]): string {
+  const labels = availableSizes.map((id) => getSize(id).label);
+  if (labels.length === 1) return labels[0];
+  return `${labels[0]} – ${labels[labels.length - 1]}`;
 }
 
 export function generateStaticParams() {
@@ -39,15 +49,16 @@ export async function generateMetadata({ params }: PageProps): Promise<Metadata>
     return { title: "Product" };
   }
   const path = `/product/${product.slug}`;
+  const title = product.subtitle ? `${product.name} · ${product.subtitle}` : product.name;
   const description = productPriceDescription(product.description, product.availableSizes);
   return {
-    title: product.name,
+    title,
     description,
     alternates: {
       canonical: path,
     },
     openGraph: {
-      title: product.name,
+      title,
       description,
       url: path,
       type: "website",
@@ -60,7 +71,7 @@ export async function generateMetadata({ params }: PageProps): Promise<Metadata>
     },
     twitter: {
       card: "summary_large_image",
-      title: product.name,
+      title,
       description,
       images: [product.image],
     },
@@ -76,36 +87,44 @@ export default async function ProductPage({ params, searchParams }: PageProps) {
   }
 
   const origin = publicSiteOrigin();
+  const pricedSizes = product.availableSizes.filter((id) => typeof getSize(id).priceGhs === "number");
   const fromPrice = fromPriceGhs(product.availableSizes);
-  const highPrice = Math.max(...product.availableSizes.map((id) => getSize(id).priceGhs));
+  const highPrice =
+    pricedSizes.length > 0
+      ? Math.max(...pricedSizes.map((id) => getSize(id).priceGhs as number))
+      : null;
   const jsonLd = {
     "@context": "https://schema.org",
     "@type": "Product",
-    name: product.name,
+    name: product.subtitle ? `${product.name} · ${product.subtitle}` : product.name,
     description: product.description,
     image: `${origin}${product.image}`,
     brand: {
       "@type": "Brand",
       name: brand.name,
     },
-    offers: {
-      "@type": "AggregateOffer",
-      priceCurrency: "GHS",
-      lowPrice: fromPrice,
-      highPrice,
-      offerCount: product.availableSizes.length,
-      offers: product.availableSizes.map((id) => {
-        const option = getSize(id);
-        return {
-          "@type": "Offer",
-          name: option.label,
-          priceCurrency: "GHS",
-          price: option.priceGhs,
-          availability: "https://schema.org/InStock",
-          url: `${origin}/product/${product.slug}?size=${option.id}`,
-        };
-      }),
-    },
+    ...(fromPrice != null && highPrice != null
+      ? {
+          offers: {
+            "@type": "AggregateOffer",
+            priceCurrency: "GHS",
+            lowPrice: fromPrice,
+            highPrice,
+            offerCount: pricedSizes.length,
+            offers: pricedSizes.map((id) => {
+              const option = getSize(id);
+              return {
+                "@type": "Offer",
+                name: option.label,
+                priceCurrency: "GHS",
+                price: option.priceGhs,
+                availability: "https://schema.org/InStock",
+                url: `${origin}/product/${product.slug}?size=${option.id}`,
+              };
+            }),
+          },
+        }
+      : {}),
   };
 
   return (
@@ -132,6 +151,12 @@ export default async function ProductPage({ params, searchParams }: PageProps) {
               {product.category}
             </p>
             <h1 className="mt-2 font-display text-3xl text-brand-navy sm:text-4xl">{product.name}</h1>
+            {product.subtitle ? (
+              <p className="mt-2 text-sm text-brand-navy/80">{product.subtitle}</p>
+            ) : null}
+            {product.packPieces ? (
+              <p className="mt-1 text-sm font-medium text-brand-navy">{product.packPieces} pieces per pack</p>
+            ) : null}
             <p className="mt-2 text-sm text-brand-navy/70">Fragrance oil · Accra, Ghana</p>
           </div>
           <ProductBuy product={product} initialSize={parseSize(size)} />
@@ -145,7 +170,7 @@ export default async function ProductPage({ params, searchParams }: PageProps) {
               </div>
               <div>
                 <p className="text-[11px] font-semibold uppercase tracking-[0.16em] text-brand-gold-ink">Sizes</p>
-                <p className="mt-1 text-sm text-brand-navy/80">1L – 20ml</p>
+                <p className="mt-1 text-sm text-brand-navy/80">{sizeRangeLabel(product.availableSizes)}</p>
                 <SmallSizeNote className="mt-2" />
               </div>
               <div>

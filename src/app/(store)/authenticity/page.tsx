@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 
 export const metadata: Metadata = {
   title: "Authenticity",
-  description: "Ryker Scent authenticity guarantee for fragrance oils, sprays, and roll-on packs from Accra.",
+  description: "Ryker Scent authenticity guarantee for fragrance oils, sprays, and mixed fragrance oil packs in Accra.",
   alternates: {
     canonical: "/authenticity",
   },

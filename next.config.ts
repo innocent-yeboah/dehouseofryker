@@ -35,6 +35,15 @@ const securityHeaders = [
 
 const nextConfig: NextConfig = {
   poweredByHeader: false,
+  async redirects() {
+    return [
+      { source: "/product/bulk-aluminum-large", destination: "/product/bulk-fragrance-oil-large", permanent: true },
+      { source: "/product/bulk-aluminum-tall", destination: "/product/bulk-fragrance-oil-tall", permanent: true },
+      { source: "/product/signature-glass-oil", destination: "/product/bulk-fragrance-oil-glass", permanent: true },
+      { source: "/product/roll-on-pack-12", destination: "/product/mixed-fragrance-oil-pack", permanent: true },
+      { source: "/product/roll-on-bulk-bags", destination: "/product/mixed-fragrance-oil-mini", permanent: true },
+    ];
+  },
   async headers() {
     return [
       {
