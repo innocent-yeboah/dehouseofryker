@@ -24,10 +24,17 @@ function parseSize(value: string | undefined): SizeId | undefined {
   return sizes.some((size) => size.id === value) ? (value as SizeId) : undefined;
 }
 
-function productPriceDescription(description: string, availableSizes: SizeId[]): string {
+function productPriceDescription(
+  description: string,
+  availableSizes: SizeId[],
+  priceOnRequest?: boolean,
+): string {
+  if (priceOnRequest) {
+    return `${description} Price on request — contact the shop.`;
+  }
   const fromPrice = fromPriceGhs(availableSizes);
   if (fromPrice == null) {
-    return `${description} Contact the shop for pricing.`;
+    return `${description} Price on request — contact the shop.`;
   }
   return `${description} From ${formatGhs(fromPrice)}.`;
 }
@@ -50,7 +57,11 @@ export async function generateMetadata({ params }: PageProps): Promise<Metadata>
   }
   const path = `/product/${product.slug}`;
   const title = product.subtitle ? `${product.name} · ${product.subtitle}` : product.name;
-  const description = productPriceDescription(product.description, product.availableSizes);
+  const description = productPriceDescription(
+    product.description,
+    product.availableSizes,
+    product.priceOnRequest,
+  );
   return {
     title,
     description,
@@ -87,8 +98,10 @@ export default async function ProductPage({ params, searchParams }: PageProps) {
   }
 
   const origin = publicSiteOrigin();
-  const pricedSizes = product.availableSizes.filter((id) => typeof getSize(id).priceGhs === "number");
-  const fromPrice = fromPriceGhs(product.availableSizes);
+  const pricedSizes = product.priceOnRequest
+    ? []
+    : product.availableSizes.filter((id) => typeof getSize(id).priceGhs === "number");
+  const fromPrice = product.priceOnRequest ? null : fromPriceGhs(product.availableSizes);
   const highPrice =
     pricedSizes.length > 0
       ? Math.max(...pricedSizes.map((id) => getSize(id).priceGhs as number))
@@ -169,9 +182,17 @@ export default async function ProductPage({ params, searchParams }: PageProps) {
                 <p className="mt-1 text-sm text-brand-navy/80">RYKER SCENTS</p>
               </div>
               <div>
-                <p className="text-[11px] font-semibold uppercase tracking-[0.16em] text-brand-gold-ink">Sizes</p>
-                <p className="mt-1 text-sm text-brand-navy/80">{sizeRangeLabel(product.availableSizes)}</p>
-                <SmallSizeNote className="mt-2" />
+                <p className="text-[11px] font-semibold uppercase tracking-[0.16em] text-brand-gold-ink">
+                  {product.priceOnRequest ? "Pack" : "Sizes"}
+                </p>
+                <p className="mt-1 text-sm text-brand-navy/80">
+                  {product.priceOnRequest
+                    ? product.subtitle
+                      ? `${product.packPieces ?? 50} pieces per pack · ${product.subtitle}`
+                      : `${product.packPieces ?? 50} pieces per pack`
+                    : sizeRangeLabel(product.availableSizes)}
+                </p>
+                {product.priceOnRequest ? null : <SmallSizeNote className="mt-2" />}
               </div>
               <div>
                 <p className="text-[11px] font-semibold uppercase tracking-[0.16em] text-brand-gold-ink">Order</p>

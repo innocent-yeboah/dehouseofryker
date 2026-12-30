@@ -21,14 +21,18 @@ export function ProductCard({
   const fromPrice = fromPriceGhs(product.availableSizes);
   const fromSize =
     product.availableSizes.find((id) => getSize(id).priceGhs === fromPrice) ?? selectedSize;
-  const selectedPrice = getSize(selectedSize).priceGhs;
-  const href = size ? `/product/${product.slug}?size=${selectedSize}` : `/product/${product.slug}`;
-  const priceLabel =
-    size && typeof selectedPrice === "number"
+  const selectedPrice = product.availableSizes.includes(selectedSize)
+    ? getSize(selectedSize).priceGhs
+    : null;
+  const href = size && product.availableSizes.includes(size)
+    ? `/product/${product.slug}?size=${selectedSize}`
+    : `/product/${product.slug}`;
+  const priceOnRequest = Boolean(product.priceOnRequest) || fromPrice == null;
+  const priceLabel = priceOnRequest
+    ? "Price on request"
+    : size && typeof selectedPrice === "number"
       ? formatGhs(selectedPrice)
-      : typeof fromPrice === "number"
-        ? `From ${formatGhs(fromPrice)}`
-        : "Contact the shop";
+      : `From ${formatGhs(fromPrice)}`;
 
   return (
     <Link className="group block" href={href}>
@@ -55,7 +59,9 @@ export function ProductCard({
       ) : null}
       <p className="mt-0.5 text-xs text-brand-navy/70 sm:mt-1 sm:text-sm">
         {priceLabel}
-        <span className="ml-2 text-brand-navy/70">{size ? selectedSize : fromSize}</span>
+        {!priceOnRequest ? (
+          <span className="ml-2 text-brand-navy/70">{size ? selectedSize : fromSize}</span>
+        ) : null}
       </p>
     </Link>
   );

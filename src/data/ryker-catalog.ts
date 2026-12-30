@@ -70,6 +70,7 @@ export type CatalogProduct = {
   defaultSize: SizeId;
   availableSizes: SizeId[];
   packPieces?: number;
+  priceOnRequest?: boolean;
   featured?: boolean;
 };
 
@@ -154,8 +155,9 @@ export const products: CatalogProduct[] = [
     image: "/images/ryker/roll-on-pack-12.jpg",
     imageAlt: "Ryker Scent Mixed Fragrance Oil pack with 50 pieces",
     defaultSize: "20ml",
-    availableSizes: BULK_SIZE_IDS,
+    availableSizes: [],
     packPieces: PACK_PIECES,
+    priceOnRequest: true,
     featured: true,
   },
   {
@@ -170,8 +172,9 @@ export const products: CatalogProduct[] = [
     image: "/images/ryker/roll-on-bulk-bags.jpg",
     imageAlt: "Ryker Scent Mixed Fragrance Oil mini pack, 50 pieces, 6ml to 3ml",
     defaultSize: "6ml",
-    availableSizes: MINI_PACK_SIZE_IDS,
+    availableSizes: [],
     packPieces: PACK_PIECES,
+    priceOnRequest: true,
   },
 ];
 
@@ -263,6 +266,12 @@ export function whatsappOrderUrl(message: string): string {
 export function smallSizeWhatsappUrl(): string {
   return whatsappOrderUrl(
     `Hello ${brand.name}, I'd like to ask about 10ml and below.`,
+  );
+}
+
+export function packWhatsappUrl(product: CatalogProduct): string {
+  return whatsappOrderUrl(
+    `Hello ${brand.name}, I'd like to ask about ${productDisplayName(product)}.`,
   );
 }
 

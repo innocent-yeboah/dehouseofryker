@@ -48,6 +48,7 @@ export function sanitizeCartLines(value: unknown): RykerCartLine[] {
     if (typeof line.image !== "string" || !line.image) continue;
 
     const product = getProductById(line.productId);
+    if (product?.priceOnRequest) continue;
     if (product && !product.availableSizes.includes(line.size)) continue;
     if (product && findSize(line.size)?.priceGhs == null) continue;
 
@@ -77,6 +78,13 @@ export const useRykerCart = create<RykerCartState>()(
       lines: [],
       add: (line, quantity = 1) => {
         if (!isSizeId(line.size)) {
+          return;
+        }
+        const product = getProductById(line.productId);
+        if (product?.priceOnRequest) {
+          return;
+        }
+        if (product && !product.availableSizes.includes(line.size)) {
           return;
         }
         const qty = Math.max(1, Math.floor(quantity) || 1);

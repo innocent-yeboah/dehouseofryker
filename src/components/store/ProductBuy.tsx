@@ -6,6 +6,7 @@ import {
   buildOrderMessage,
   formatGhs,
   getSize,
+  packWhatsappUrl,
   productDisplayName,
   sizes,
   type CatalogProduct,
@@ -24,6 +25,7 @@ export function ProductBuy({
   initialSize?: SizeId;
 }) {
   const add = useRykerCart((state) => state.add);
+  const priceOnRequest = Boolean(product.priceOnRequest);
   const startSize =
     initialSize && product.availableSizes.includes(initialSize) ? initialSize : product.defaultSize;
   const [size, setSize] = useState<SizeId>(startSize);
@@ -31,21 +33,22 @@ export function ProductBuy({
   const [added, setAdded] = useState(false);
   const selected = getSize(size);
   const unitPrice = selected.priceGhs;
-  const priced = typeof unitPrice === "number";
+  const priced = !priceOnRequest && typeof unitPrice === "number";
   const lineTotal = priced ? unitPrice * quantity : null;
   const orderName = productDisplayName(product);
 
-  const whatsappHref = useMemo(
-    () =>
-      whatsappOrderUrl(
-        buildOrderMessage({
-          item: orderName,
-          size,
-          quantity,
-        }),
-      ),
-    [orderName, size, quantity],
-  );
+  const whatsappHref = useMemo(() => {
+    if (priceOnRequest) {
+      return packWhatsappUrl(product);
+    }
+    return whatsappOrderUrl(
+      buildOrderMessage({
+        item: orderName,
+        size,
+        quantity,
+      }),
+    );
+  }, [orderName, priceOnRequest, product, size, quantity]);
 
   function addToCart() {
     if (!priced) return;
@@ -61,6 +64,27 @@ export function ProductBuy({
       quantity,
     );
     setAdded(true);
+  }
+
+  if (priceOnRequest) {
+    return (
+      <div className="space-y-6">
+        <p className="font-display text-2xl text-brand-navy sm:text-3xl">
+          Price on request — contact the shop
+        </p>
+        <a
+          href={whatsappHref}
+          target="_blank"
+          rel="noopener noreferrer"
+          className="btn-primary inline-flex w-full justify-center py-4 text-base shadow-md sm:w-auto sm:px-8"
+        >
+          WhatsApp {brand.whatsappDisplay}
+        </a>
+        <p className="text-sm leading-relaxed text-brand-navy/70">
+          WhatsApp opens a prefilled message to {brand.whatsappDisplay} with this product name.
+        </p>
+      </div>
+    );
   }
 
   return (
