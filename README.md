@@ -6,7 +6,7 @@ Buyers browse `/`, `/shop`, and `/product/[slug]`, choose a size (1L, 500ml, 250
 
 ## Update prices and copy
 
-Edit `src/data/ryker-catalog.ts`. All GH₵ amounts in that file are placeholder / sample prices.
+Edit `src/data/ryker-catalog.ts`. GH₵ amounts in that file are the confirmed prices for each listed size. 10ml and below have no fixed price; customers contact the shop on WhatsApp.
 
 ## Run locally
 

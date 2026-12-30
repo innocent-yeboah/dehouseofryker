@@ -1,17 +1,24 @@
 import { ProductCard } from "@/components/store/ProductCard";
-import { brand, featuredProducts } from "@/data/ryker-catalog";
+import { brand, featuredProducts, formatGhs, fromPriceGhs } from "@/data/ryker-catalog";
 import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
+
+const fromPrice = formatGhs(fromPriceGhs());
 
 export const metadata: Metadata = {
   title: {
     absolute: "Ryker Scent | Fragrance Oils from Accra",
   },
   description:
-    "Ryker Scent fragrance oils from Accra, Ghana. Signature glass oils, sprays, bulk bottles, and roll-on packs.",
+    `Ryker Scent fragrance oils from Accra, Ghana. Signature perfume oils, sprays, bulk bottles, and roll-on packs from ${fromPrice}.`,
   alternates: {
     canonical: "/",
+  },
+  openGraph: {
+    title: "Ryker Scent | Fragrance Oils from Accra",
+    description:
+      `Ryker Scent fragrance oils from Accra, Ghana. Signature perfume oils, sprays, bulk bottles, and roll-on packs from ${fromPrice}.`,
   },
 };
 
@@ -45,8 +52,8 @@ export default function HomePage() {
             </h1>
             <div className="mt-4 h-px w-20 origin-left bg-brand-gold animate-gold-line sm:mt-5 sm:w-24" aria-hidden="true" />
             <p className="mt-5 max-w-md animate-fade-up text-[15px] leading-relaxed text-white drop-shadow-[0_2px_12px_rgba(0,0,0,0.7)] sm:mt-6 sm:text-lg [animation-delay:160ms]">
-              Signature glass oil, gift-ready. Undiluted fragrance from Accra — beautifully presented,
-              ready to order in seven sizes.
+              Signature perfume oil, gift-ready. Undiluted fragrance in Accra — beautifully presented,
+              ready to order in various sizes.
             </p>
             <div className="mt-8 flex w-full animate-fade-up flex-col gap-3 sm:mt-9 sm:w-auto sm:flex-row sm:flex-wrap [animation-delay:280ms]">
               <Link

@@ -1,7 +1,7 @@
 "use client";
 
 import { OrderFields } from "@/components/ryker/OrderFields";
-import { sizes } from "@/data/ryker-catalog";
+import { formatGhs, sizes } from "@/data/ryker-catalog";
 
 export function QuickOrder() {
   return (
@@ -21,14 +21,14 @@ export function QuickOrder() {
                 className="rounded-2xl border border-soft-gold bg-ivory px-3 py-3 text-center"
               >
                 <p className="font-serif text-xl text-ink">{size.label}</p>
-                <p className="mt-1 text-xs text-muted">Sample GHS {size.placeholderPriceGhs}</p>
+                <p className="mt-1 text-xs text-muted">{formatGhs(size.priceGhs)}</p>
               </li>
             ))}
           </ul>
         </div>
         <div className="rounded-3xl border border-soft-gold bg-ivory p-5 shadow-sm sm:p-6">
           <p className="font-serif text-2xl text-ink">Ryker Scent Fragrance Oil</p>
-          <p className="mt-1 text-sm text-muted">All seven sizes available to order.</p>
+          <p className="mt-1 text-sm text-muted">All various sizes available to order.</p>
           <div className="mt-5">
             <OrderFields
               itemName="Ryker Scent Fragrance Oil"

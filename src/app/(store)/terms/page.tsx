@@ -14,8 +14,9 @@ export default function TermsPage() {
       <h1 className="section-heading">Terms</h1>
       <div className="mt-8 space-y-4 text-sm leading-relaxed text-brand-navy/80">
         <p>
-          Sample GH₵ prices on this site are placeholders until {brand.name} confirms the final
-          amount on WhatsApp. An order is confirmed only after we agree availability, price, and
+          Listed GH₵ prices on this site are the confirmed amounts for 1L, 500ml, 250ml, 100ml,
+          50ml, 30ml, and 20ml. For 10ml and below, contact {brand.name} on WhatsApp at{" "}
+          {brand.whatsappDisplay}. An order is confirmed only after we agree availability and
           delivery or pickup.
         </p>
       </div>

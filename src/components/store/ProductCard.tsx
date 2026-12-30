@@ -1,4 +1,4 @@
-import { formatGhs, getSize, type CatalogProduct } from "@/data/ryker-catalog";
+import { formatGhs, fromPriceGhs, getSize, type CatalogProduct } from "@/data/ryker-catalog";
 import Image from "next/image";
 import Link from "next/link";
 
@@ -13,7 +13,10 @@ export function ProductCard({
 }) {
   const Heading = heading;
   const selectedSize = size && product.availableSizes.includes(size) ? size : product.defaultSize;
-  const price = getSize(selectedSize).placeholderPriceGhs;
+  const fromPrice = fromPriceGhs(product.availableSizes);
+  const fromSize =
+    product.availableSizes.find((id) => getSize(id).priceGhs === fromPrice) ?? selectedSize;
+  const price = size ? getSize(selectedSize).priceGhs : fromPrice;
   const href = size ? `/product/${product.slug}?size=${selectedSize}` : `/product/${product.slug}`;
 
   return (
@@ -34,8 +37,8 @@ export function ProductCard({
         {product.name}
       </Heading>
       <p className="mt-0.5 text-xs text-brand-navy/70 sm:mt-1 sm:text-sm">
-        {formatGhs(price)}
-        <span className="ml-2 text-brand-navy/70">sample · {selectedSize}</span>
+        {size ? formatGhs(price) : `From ${formatGhs(price)}`}
+        <span className="ml-2 text-brand-navy/70">{size ? selectedSize : fromSize}</span>
       </p>
     </Link>
   );

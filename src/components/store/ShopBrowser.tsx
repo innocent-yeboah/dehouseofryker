@@ -1,9 +1,9 @@
 "use client";
 
 import { ProductCard } from "@/components/store/ProductCard";
+import { SmallSizeNote } from "@/components/store/SmallSizeNote";
 import {
   categories,
-  PRICE_NOTICE,
   products,
   sizes,
   type ProductCategory,
@@ -77,8 +77,9 @@ export function ShopBrowser() {
         })}
       </div>
       <p className="mt-4 text-xs text-brand-navy/70">
-        {PRICE_NOTICE} Select a size to preview sample prices, then open a product to order.
+        Select a size to preview prices, then open a product to order.
       </p>
+      <SmallSizeNote className="mt-2" />
       <div className="mt-10 grid grid-cols-2 gap-4 sm:gap-8 lg:grid-cols-3">
         {visible.map((product) => (
           <ProductCard

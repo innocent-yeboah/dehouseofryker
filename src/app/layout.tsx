@@ -1,7 +1,10 @@
 import type { Metadata } from "next";
 import { Inter, Playfair_Display } from "next/font/google";
+import { formatGhs, fromPriceGhs } from "@/data/ryker-catalog";
 import { resolveSiteUrl } from "@/lib/site";
 import "./globals.css";
+
+const fromPrice = formatGhs(fromPriceGhs());
 
 const inter = Inter({
   subsets: ["latin"],
@@ -27,7 +30,7 @@ export const metadata: Metadata = {
   openGraph: {
     title: "Ryker Scent",
     description:
-      "Undiluted fragrance oils, perfume sprays, and roll-on packs from Accra. Order on WhatsApp.",
+      `Undiluted fragrance oils, perfume sprays, and roll-on packs from Accra, from ${fromPrice}. Order on WhatsApp.`,
     type: "website",
     locale: "en_GH",
     siteName: "Ryker Scent",
@@ -44,7 +47,7 @@ export const metadata: Metadata = {
     card: "summary_large_image",
     title: "Ryker Scent",
     description:
-      "Undiluted fragrance oils, perfume sprays, and roll-on packs from Accra. Order on WhatsApp.",
+      `Undiluted fragrance oils, perfume sprays, and roll-on packs from Accra, from ${fromPrice}. Order on WhatsApp.`,
     images: ["/images/ryker/glass-gold-cap-oil.jpg"],
   },
 };

@@ -5,9 +5,9 @@ import {
   buildCartOrderMessage,
   findSize,
   formatGhs,
-  PRICE_NOTICE,
   whatsappOrderUrl,
 } from "@/data/ryker-catalog";
+import { SmallSizeNote } from "@/components/store/SmallSizeNote";
 import { cartSubtotal, sanitizeCartLines, useRykerCart } from "@/store/ryker-cart";
 import Image from "next/image";
 import Link from "next/link";
@@ -77,7 +77,7 @@ export function CartView() {
           {lines.map((line) => {
             const size = findSize(line.size);
             if (!size) return null;
-            const unit = size.placeholderPriceGhs;
+            const unit = size.priceGhs;
             return (
               <li key={line.key} className="flex gap-4 border-b border-brand-navy/10 pb-6">
                 <div className="relative h-28 w-24 shrink-0 overflow-hidden bg-brand-mist">
@@ -140,11 +140,11 @@ export function CartView() {
               <dd>Confirmed on WhatsApp</dd>
             </div>
             <div className="flex justify-between border-t border-brand-navy/10 pt-3 font-semibold">
-              <dt>Sample total</dt>
+              <dt>Total</dt>
               <dd>{formatGhs(subtotal)}</dd>
             </div>
           </dl>
-          <p className="mt-3 text-xs text-brand-navy/70">{PRICE_NOTICE}</p>
+          <SmallSizeNote className="mt-3" />
           <label className="mt-5 block">
             <span className="label-field">Delivery location (optional)</span>
             <input
