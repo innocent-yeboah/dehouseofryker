@@ -6,6 +6,13 @@ import "./globals.css";
 
 const fromPrice = formatGhs(catalogFromPriceGhs());
 
+const shareImage = {
+  url: "/images/ryker/og-share.jpg",
+  width: 1200,
+  height: 630,
+  alt: "Ryker Scent Bulk Fragrance Oil",
+};
+
 const inter = Inter({
   subsets: ["latin"],
   variable: "--font-inter",
@@ -34,21 +41,14 @@ export const metadata: Metadata = {
     type: "website",
     locale: "en_GH",
     siteName: "Ryker Scent",
-    images: [
-      {
-        url: "/images/ryker/glass-gold-cap-oil.jpg",
-        width: 1312,
-        height: 1199,
-        alt: "Ryker Scent Bulk Fragrance Oil",
-      },
-    ],
+    images: [shareImage],
   },
   twitter: {
     card: "summary_large_image",
     title: "Ryker Scent",
     description:
       `Undiluted fragrance oils, perfume sprays, and mixed fragrance oil packs in Accra, from ${fromPrice}. Order on WhatsApp.`,
-    images: ["/images/ryker/glass-gold-cap-oil.jpg"],
+    images: [shareImage.url],
   },
 };
 

@@ -35,6 +35,7 @@ const securityHeaders = [
 
 const nextConfig: NextConfig = {
   poweredByHeader: false,
+  htmlLimitedBots: /.*/,
   async redirects() {
     return [
       { source: "/product/bulk-aluminum-large", destination: "/product/bulk-fragrance-oil-1", permanent: true },

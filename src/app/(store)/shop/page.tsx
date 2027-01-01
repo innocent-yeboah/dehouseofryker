@@ -16,6 +16,21 @@ export const metadata: Metadata = {
     title: "Shop · Ryker Scent",
     description:
       `Shop Ryker Scent fragrance oils, sprays, and roll-on packs from ${fromPrice}. Choose 1L, 500ml, 250ml, 100ml, 50ml, 30ml, or 20ml.`,
+    images: [
+      {
+        url: "/images/ryker/og-share.jpg",
+        width: 1200,
+        height: 630,
+        alt: "Ryker Scent Bulk Fragrance Oil",
+      },
+    ],
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: "Shop · Ryker Scent",
+    description:
+      `Shop Ryker Scent fragrance oils, sprays, and roll-on packs from ${fromPrice}. Choose 1L, 500ml, 250ml, 100ml, 50ml, 30ml, or 20ml.`,
+    images: ["/images/ryker/og-share.jpg"],
   },
 };
 
