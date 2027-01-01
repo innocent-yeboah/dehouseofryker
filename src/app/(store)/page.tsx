@@ -19,6 +19,21 @@ export const metadata: Metadata = {
     title: "Ryker Scent | Fragrance Oils in Accra",
     description:
       `Ryker Scent fragrance oils in Accra, Ghana. Signature perfume oils, sprays, bulk bottles, and roll-on packs from ${fromPrice}.`,
+    images: [
+      {
+        url: "/images/ryker/og-share.jpg",
+        width: 1200,
+        height: 630,
+        alt: "Ryker Scent Bulk Fragrance Oil",
+      },
+    ],
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: "Ryker Scent | Fragrance Oils in Accra",
+    description:
+      `Ryker Scent fragrance oils in Accra, Ghana. Signature perfume oils, sprays, bulk bottles, and roll-on packs from ${fromPrice}.`,
+    images: ["/images/ryker/og-share.jpg"],
   },
 };
 

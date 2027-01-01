@@ -11,10 +11,8 @@ Edit `src/data/ryker-catalog.ts`. GH₵ amounts in that file are the confirmed p
 ## Run locally
 
 ```bash
-npm install
+npm ci
 npm run dev
 ```
 
 Open [http://localhost:3000](http://localhost:3000).
-
-Owner admin routes remain at `/admin`.
