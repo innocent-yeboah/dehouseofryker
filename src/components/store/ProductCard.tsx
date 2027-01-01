@@ -48,7 +48,7 @@ export function ProductCard({
       <p className="mt-2 text-[10px] font-semibold uppercase tracking-[0.14em] text-brand-gold-ink sm:mt-4 sm:text-[11px] sm:tracking-[0.18em]">
         {product.category}
       </p>
-      <Heading className="mt-0.5 font-display text-base text-brand-navy sm:mt-1 sm:text-xl">
+      <Heading className="mt-0.5 font-display text-base leading-snug break-words text-brand-navy sm:mt-1 sm:text-xl">
         {product.name}
       </Heading>
       {product.subtitle ? (

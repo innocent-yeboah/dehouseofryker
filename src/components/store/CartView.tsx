@@ -88,7 +88,7 @@ export function CartView() {
                   <p className="text-[11px] uppercase tracking-[0.16em] text-brand-gold-ink">{line.category}</p>
                   <Link
                     href={`/product/${line.slug}`}
-                    className="font-display text-lg text-brand-navy hover:text-brand-gold-ink"
+                    className="font-display text-lg leading-snug break-words text-brand-navy hover:text-brand-gold-ink"
                   >
                     {line.name}
                   </Link>

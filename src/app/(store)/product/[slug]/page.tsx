@@ -163,7 +163,7 @@ export default async function ProductPage({ params, searchParams }: PageProps) {
             <p className="text-[11px] font-semibold uppercase tracking-[0.18em] text-brand-gold-ink">
               {product.category}
             </p>
-            <h1 className="mt-2 font-display text-3xl text-brand-navy sm:text-4xl">{product.name}</h1>
+            <h1 className="mt-2 font-display text-3xl leading-tight break-words text-brand-navy sm:text-4xl">{product.name}</h1>
             {product.subtitle ? (
               <p className="mt-2 text-sm text-brand-navy/80">{product.subtitle}</p>
             ) : null}
