@@ -1,3 +1,4 @@
+import { DeveloperCredit } from "@/components/store/DeveloperCredit";
 import { SocialFollowLinks } from "@/components/store/SocialLinks";
 import { brand, whatsappOrderUrl } from "@/data/ryker-catalog";
 import Link from "next/link";
@@ -9,6 +10,7 @@ const helloHref = whatsappOrderUrl(
 export function Footer() {
   return (
     <footer className="mt-12 border-t border-brand-navy/10 bg-brand-navy text-brand-white sm:mt-20">
+      <DeveloperCredit />
       <div className="container-lp py-8 sm:py-14">
         <div className="grid gap-8 lg:grid-cols-4 lg:gap-10">
           <div className="lg:col-span-1">
