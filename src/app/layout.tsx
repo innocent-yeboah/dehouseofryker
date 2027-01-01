@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import { Inter, Playfair_Display } from "next/font/google";
-import { catalogFromPriceGhs, formatGhs } from "@/data/ryker-catalog";
-import { resolveSiteUrl } from "@/lib/site";
+import { brand, catalogFromPriceGhs, formatGhs } from "@/data/ryker-catalog";
+import { publicSiteOrigin, resolveSiteUrl, socialProfiles } from "@/lib/site";
 import "./globals.css";
 
 const fromPrice = formatGhs(catalogFromPriceGhs());
@@ -52,6 +52,14 @@ export const metadata: Metadata = {
   },
 };
 
+const organizationJsonLd = {
+  "@context": "https://schema.org",
+  "@type": "Organization",
+  name: brand.name,
+  url: publicSiteOrigin(),
+  sameAs: socialProfiles.map((profile) => profile.href),
+};
+
 export default function RootLayout({
   children,
 }: Readonly<{
@@ -59,7 +67,13 @@ export default function RootLayout({
 }>) {
   return (
     <html lang="en">
-      <body className={`${inter.variable} ${playfair.variable} antialiased`}>{children}</body>
+      <body className={`${inter.variable} ${playfair.variable} antialiased`}>
+        <script
+          type="application/ld+json"
+          dangerouslySetInnerHTML={{ __html: JSON.stringify(organizationJsonLd) }}
+        />
+        {children}
+      </body>
     </html>
   );
 }

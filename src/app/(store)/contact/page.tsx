@@ -1,4 +1,5 @@
 import { brand, whatsappOrderUrl } from "@/data/ryker-catalog";
+import { socialProfiles } from "@/lib/site";
 import type { Metadata } from "next";
 
 export const metadata: Metadata = {
@@ -38,6 +39,19 @@ export default function ContactPage() {
                 Chat with us
               </a>
             </li>
+            {socialProfiles.map((profile) => (
+              <li key={profile.id}>
+                {profile.name}:{" "}
+                <a
+                  className="text-brand-gold-ink underline"
+                  href={profile.href}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                >
+                  {profile.handle}
+                </a>
+              </li>
+            ))}
             <li>Location: {brand.location}</li>
             <li>Hours: {brand.hours}</li>
           </ul>

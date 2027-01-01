@@ -21,6 +21,31 @@ export function resolveSiteUrl(): string {
   ]);
 }
 
+/** Official social profiles. Keep URLs here so footer, contact, and JSON-LD stay in sync. */
+export const socialProfiles = [
+  {
+    id: "instagram",
+    name: "Instagram",
+    handle: "@rykerscent",
+    href: "https://www.instagram.com/rykerscent",
+  },
+  {
+    id: "facebook",
+    name: "Facebook",
+    handle: "@rykerscent",
+    href: "https://www.facebook.com/rykerscent",
+  },
+  {
+    id: "tiktok",
+    name: "TikTok",
+    handle: "@rykerscent",
+    href: "https://www.tiktok.com/@rykerscent",
+  },
+] as const;
+
+export type SocialProfile = (typeof socialProfiles)[number];
+export type SocialNetworkId = SocialProfile["id"];
+
 /** Public origin for sitemap.xml and robots.txt. Local builds advertise the production host. */
 export function publicSiteOrigin(): string {
   const configured = resolveSiteUrl().replace(/\/$/, "");

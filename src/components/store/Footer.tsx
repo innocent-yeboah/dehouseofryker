@@ -1,3 +1,4 @@
+import { SocialFollowLinks } from "@/components/store/SocialLinks";
 import { brand, whatsappOrderUrl } from "@/data/ryker-catalog";
 import Link from "next/link";
 
@@ -83,6 +84,12 @@ export function Footer() {
               </a>
             </div>
             <p className="mt-3 text-xs text-white/50">{brand.location} · GHS</p>
+            <div className="mt-5">
+              <p className="text-[10px] font-semibold uppercase tracking-[0.18em] text-brand-gold sm:text-xs sm:tracking-[0.2em]">
+                Follow us
+              </p>
+              <SocialFollowLinks className="mt-2 flex items-center gap-2 sm:mt-4" />
+            </div>
           </div>
         </div>
       </div>
