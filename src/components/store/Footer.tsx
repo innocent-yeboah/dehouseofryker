@@ -77,14 +77,18 @@ export function Footer() {
             <p className="text-[10px] font-semibold uppercase tracking-[0.18em] text-brand-gold sm:text-xs sm:tracking-[0.2em]">
               Concierge
             </p>
-            <div className="mt-2 flex flex-wrap gap-x-4 gap-y-1 text-sm text-white/80 sm:mt-4 sm:flex-col sm:gap-y-2">
+            <p className="mt-2 flex flex-wrap items-baseline gap-x-2 gap-y-1 text-sm text-white/80 sm:mt-4">
               <a className="hover:text-brand-gold" href={helloHref} target="_blank" rel="noopener noreferrer">
-                WhatsApp {brand.whatsappDisplay}
+                WhatsApp or call {brand.whatsappDisplay}
               </a>
-              <a className="hover:text-brand-gold" href={`tel:+${brand.whatsappDigits}`}>
-                {brand.whatsappDisplay}
+              <a
+                className="text-xs hover:text-brand-gold"
+                href={`tel:+${brand.whatsappDigits}`}
+                aria-label={`Call ${brand.whatsappDisplay}`}
+              >
+                Call
               </a>
-            </div>
+            </p>
             <p className="mt-3 text-xs text-white/50">{brand.location} · GHS</p>
             <div className="mt-5">
               <p className="text-[10px] font-semibold uppercase tracking-[0.18em] text-brand-gold sm:text-xs sm:tracking-[0.2em]">
